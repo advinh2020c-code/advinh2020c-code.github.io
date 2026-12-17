@@ -1,0 +1,110 @@
+(function(){
+const EN={
+'VĂN HỌC VIỆT NAM':'VIETNAMESE LITERATURE','Trang chủ':'Home','Tủ sách':'Books','Giới thiệu':'About','Liên hệ':'Contact','Tài khoản':'Account',
+'Tài khoản & Đơn hàng':'Account & Orders','Tủ sách văn học Việt Nam':'Vietnamese literature shelf','Trang sách':'Pages that','sống mãi':'live on','với thời gian':'through time',
+'Từ Truyện Kiều đến Mắt biếc: những tác phẩm được nhiều thế hệ bạn đọc Việt Nam yêu mến, gom lại trong một tủ sách.':'From Truyện Kiều to Mắt biếc: works loved by generations of Vietnamese readers, gathered on one shelf.',
+'Khám phá tủ sách':'Browse books','Xem Dế Mèn phiêu lưu ký':'View Dế Mèn phiêu lưu ký','Tác phẩm tiêu biểu':'Notable works','Dòng sách':'Categories',
+'Đọc sách mỗi ngày • Sách Việt Nam •':'Read every day • Vietnamese books •','Sách hay chọn lọc':'Selected good books','Bấm vào bìa để xem chi tiết':'Click a cover for details','Cuộn xuống':'Scroll down',
+'Tuyển chọn':'Our picks','Sách':'Books','được yêu thích':'readers love','Xem tất cả':'View all','Xem nhanh':'Quick view','Chi tiết':'Details','Thêm vào giỏ':'Add to cart',
+'Vì sao chọn Sách Việt':'Why Sách Việt','Đọc sách':'Reading','thật dễ':'made easy','Tác phẩm chọn lọc':'Selected works',
+'Những cuốn sách quen thuộc của văn học Việt Nam, từ kinh điển đến đương đại.':'Familiar Vietnamese books, from classics to contemporary.',
+'Tìm sách nhanh':'Find books fast','Lọc theo dòng sách và sắp xếp theo giá chỉ với một cú bấm.':'Filter by category and sort by price in one click.',
+'Gói quà tặng':'Gift wrapping','Chọn gói quà và viết lời nhắn để tặng sách cho người thân.':'Add gift wrap and a message for someone you love.',
+'Góc đọc sách':'Reading corner','Mỗi cuốn sách hay là một':'Every good book is a','chuyến đi không cần hành lý.':'journey without luggage.','Hỏi mua sách theo yêu cầu':'Request a book',
+'Có thể bạn chưa biết':'Did you know?','Truyện Kiều được viết bằng thể thơ lục bát, gồm 3.254 câu.':'Truyện Kiều is written in six-eight verse and has 3,254 lines.',
+'Dế Mèn phiêu lưu ký đã được dịch ra nhiều thứ tiếng trên thế giới.':'Dế Mèn phiêu lưu ký has been translated into many languages.',
+'Mắt biếc và Tôi thấy hoa vàng trên cỏ xanh đều đã được chuyển thể thành phim.':'Mắt biếc and Tôi thấy hoa vàng trên cỏ xanh have both been made into films.',
+'Bản tin Sách Việt':'Sách Việt newsletter','Nhận cảm hứng':'Get inspired','đọc sách mỗi tuần':'to read every week','Đăng ký để nhận gợi ý sách hay.':'Subscribe for book suggestions.','Đăng ký':'Subscribe',
+'Sách cho':'Books for','mọi lứa tuổi':'all ages','Bấm vào từng cuốn để xem chi tiết, phóng to bìa sách và chọn loại bìa.':'Click a book to see details, zoom the cover and choose a binding.',
+'Tất cả':'All','Kinh điển':'Classics','Thiếu nhi':'Children','Hiện đại':'Modern','Sắp xếp':'Sort','Nổi bật':'Featured','Giá tăng dần':'Price: low to high','Giá giảm dần':'Price: high to low',
+'Bìa trước':'Front cover','Trang trong':'Inside page','Rê chuột hoặc bấm để Zoom 2.6×':'Hover or click to zoom 2.6×','Đang khóa Zoom 2.6× (Bấm để thu nhỏ)':'Zoom 2.6× locked (click to zoom out)',
+'✦ Còn hàng':'✦ In stock','1. Chọn loại bìa':'1. Choose binding','Bìa mềm':'Paperback','Bìa cứng':'Hardcover','Giá gốc':'Base price','2. Gói quà':'2. Gift wrap','Không gói quà':'No gift wrap','Không gói':'No wrap','Gói quà':'Gift wrap','Gói quà (+20k)':'Gift wrap (+20k)',
+'3. Lời nhắn tặng sách':'3. Gift message','Miễn phí':'Free','“Chúc bạn đọc sách thật vui”':'“Happy reading”','Thêm vào giỏ hàng':'Add to cart','Mua ngay':'Buy now',
+'Thông tin sách':'Book information','Cách giữ sách bền đẹp':'Book care','Để sách nơi khô ráo, tránh nắng trực tiếp và dùng thẻ đánh dấu thay vì gấp mép trang.':'Keep books dry, away from direct sun, and use a bookmark instead of folding pages.',
+'Giao hàng':'Delivery','Phí giao 30.000₫, miễn phí cho đơn từ 300.000₫.':'Delivery costs 30.000₫, free for orders from 300.000₫.','Gợi ý cho bạn':'More','cùng dòng':'like this','Xem toàn bộ':'See all',
+'Câu lạc bộ bạn đọc':'Readers club','Đặc quyền dành riêng cho':'Perks just for','thành viên':'members','Trở thành khách hàng thân thiết để lưu trữ sổ địa chỉ, theo dõi đơn sách và xem lại lịch sử mua.':'Join to save your address, track orders and see your purchase history.',
+'Lưu lịch sử đơn hàng & đặt lại chỉ với 1 chạm':'Save order history and reorder in one tap','Tự điền thông tin người nhận khi thanh toán':'Autofill recipient details at checkout','Viết lời nhắn khi tặng sách':'Add a message to gifts','Theo dõi tổng chi tiêu cho sách':'Track your book spending',
+'✦ Dùng thử tài khoản mẫu':'✦ Try the demo account','Đăng nhập':'Log in','Đăng ký thành viên':'Sign up','Email của bạn':'Your email','Mật khẩu':'Password','Họ và tên':'Full name','Số điện thoại':'Phone number','Địa chỉ Email':'Email address','Địa chỉ nhận sách':'Delivery address','Tạo mật khẩu':'Create a password','Tạo tài khoản':'Create account',
+'✦ Bạn đọc thân thiết':'✦ Loyal reader','Mua thêm sách':'Buy more books','Đăng xuất':'Log out','Tổng đơn đã đặt':'Total orders','Tổng chi tiêu tích lũy':'Total spent','Đặc quyền hiện tại':'Current perk','Freeship từ 300k':'Free shipping from 300k','Lưu trữ trên trình duyệt (localStorage)':'Saved in this browser (localStorage)','Lịch sử':'Your order','đơn hàng của bạn':'history',
+'Một góc nhỏ':'A little corner','cho':'for','người yêu sách':'book lovers','Sách Việt giới thiệu những tác phẩm nổi tiếng của văn học Việt Nam để bạn dễ chọn cuốn tiếp theo cho mình.':'Sách Việt presents well-known Vietnamese works to help you pick your next read.',
+'Tủ sách có ba dòng: kinh điển, thiếu nhi và hiện đại.':'There are three categories: classics, children and modern.','Dòng thời gian':'Timeline','Những cột mốc':'Milestones in','văn học':'literature',
+'Tiểu thuyết trào phúng nổi tiếng của Vũ Trọng Phụng.':'The famous satirical novel by Vũ Trọng Phụng.','Dế Mèn và Chí Phèo':'Dế Mèn and Chí Phèo','Tô Hoài và Nam Cao đem đến hai nhân vật quen thuộc với nhiều thế hệ.':'Tô Hoài and Nam Cao created two characters known to many generations.',
+'Đoàn Giỏi đưa bạn đọc đến với sông nước và rừng tràm Nam Bộ.':'Đoàn Giỏi takes readers to the rivers and cajuput forests of southern Vietnam.','Câu chuyện tuổi thơ được yêu thích của Nguyễn Nhật Ánh.':'A much-loved childhood story by Nguyễn Nhật Ánh.',
+'Hãy cùng xây dựng':'Let’s build','tủ sách của bạn':'your bookshelf','Tác giả trang web':'Website author','Lớp':'Class','Email liên hệ':'Contact email','Gửi lời nhắn cho tôi':'Send me a message',
+'Tìm sách':'Find a book','Mua làm quà':'Buy as a gift','Mua số lượng lớn':'Bulk order','Khác':'Other','Bạn cần gì?':'What do you need?','Ngày nhận':'Pickup date','Bạn mong muốn điều gì?':'What would you like?','Gửi yêu cầu':'Send request',
+'Tủ sách văn học Việt Nam — mỗi cuốn sách là một người bạn.':'Vietnamese literature shelf — every book is a friend.','Khám phá':'Explore','Lớp: CT25CD31':'Class: CT25CD31',
+'Giỏ hàng của bạn':'Your cart','Mua thêm':'Buy','để được':'more to get','miễn phí giao hàng':'free delivery','🎉 Bạn đã được':'🎉 You now have','Giỏ hàng đang trống.':'Your cart is empty.','Hãy chọn một cuốn sách hay nhé.':'Pick a good book.','Tạm tính':'Subtotal','Tiến hành đặt hàng':'Checkout',
+'📚 Văn học Việt Nam':'📚 Vietnamese literature','🎁 Có gói quà':'🎁 Gift wrap available','Xem trang chi tiết & Zoom':'View details and zoom',
+'Thanh toán':'Checkout','Thông tin giao sách':'Delivery details','Người nhận':'Recipient','Người nhận:':'Recipient:','Địa chỉ giao sách':'Delivery address','Lời nhắn (tuỳ chọn)':'Message (optional)','Tổng thanh toán':'Total','Xác nhận đặt hàng':'Place order','Đặt hàng thành công':'Order placed',
+'Cảm ơn bạn đã tin tưởng Sách Việt. Mã đơn':'Thank you for choosing Sách Việt. Order','đã được lưu vào Lịch sử đơn hàng của bạn.':'has been saved to your order history.','Xem lịch sử đơn hàng':'View order history','Tiếp tục mua sắm':'Continue shopping',
+'Đã xác nhận':'Confirmed','Đang đóng gói':'Packing','Đang giao':'Shipping','Hoàn tất':'Done','Đơn mẫu':'Sample order','✦ Đã xác nhận':'✦ Confirmed','✦ Đã giao (đơn mẫu)':'✦ Delivered (sample)','✦ Đang đóng gói (đơn mẫu)':'✦ Packing (sample)',
+'Lời chúc:':'Message:','Tổng cộng:':'Total:','Đặt lại đơn này':'Reorder','Bạn chưa có đơn nào. Hãy khám phá tủ sách nhé.':'No orders yet. Go explore the books.',
+'Đổi giao diện Sáng / Tối':'Switch light / dark mode','Chế độ Dark Luxury':'Dark mode','Giỏ hàng':'Cart','Nhập lời nhắn (VD: Chúc bạn đọc sách vui)...':'Write a message (e.g. Happy reading)...','Giảm':'Decrease','Tăng':'Increase','Đóng':'Close',
+'Đã bật chế độ Nocturne Dark Luxury':'Dark mode on','Đã chuyển sang chế độ Ivory Daylight':'Light mode on','Đã đăng nhập tài khoản mẫu với 2 đơn hàng mẫu.':'Logged in to the demo account with 2 sample orders.','Đã đăng xuất khỏi tài khoản':'Logged out','Giỏ hàng đang trống — hãy chọn một cuốn sách nhé':'Your cart is empty — pick a book first','Cảm ơn bạn! Bạn đã đăng ký nhận bản tin.':'Thank you! You are subscribed.','Đã gửi lời nhắn. Cảm ơn bạn!':'Message sent. Thank you!'
+};
+const PATTERNS=[
+[/^Hiển thị (\d+) cuốn sách(.*)$/,(m,n,r)=>'Showing '+n+' books'+r.replace(/trong "(.+)"/,(x,c)=>'in "'+(EN[c]||c)+'"')],
+[/^Tác giả: (.+) · Dòng sách: (.+)$/,(m,a,c)=>'Author: '+a+' · Category: '+(EN[c]||c)],
+[/^(Bìa mềm|Bìa cứng) · (.+)$/,(m,s,w)=>EN[s]+' · '+(EN[w]||w)],
+[/^SL: (.+)$/,'Qty: $1'],
+[/^Xin chào, (.+)$/,'Hello, $1'],
+[/^Đã thêm “(.+)” vào giỏ hàng$/,'Added “$1” to your cart'],
+[/^Chào mừng trở lại, (.+)!$/,'Welcome back, $1!'],
+[/^Tạo tài khoản thành công! Chào mừng (.+)\.$/,'Account created! Welcome, $1.'],
+[/Chưa cập nhật SĐT/,'No phone yet'],
+[/Chưa có địa chỉ mặc định/,'No default address'],
+[/\(đã gồm phí giao 30\.000₫\)/,'(includes 30.000₫ delivery)']
+];
+let lang='vi';
+try{lang=localStorage.getItem('lang')||'vi'}catch(e){}
+
+function translate(text){
+  const key=text.replace(/\s+/g,' ').trim();
+  if(!key) return text;
+  if(EN[key]) return text.replace(text.trim(),()=>EN[key]);
+  for(const [find,put] of PATTERNS){
+    if(find.test(key)) return text.replace(text.trim(),()=>key.replace(find,put));
+  }
+  return text;
+}
+
+function update(obj,name,value,set){
+  obj.saved=obj.saved||{};
+  let s=obj.saved[name];
+  if(!s||value!==s.shown) s=obj.saved[name]={vi:value,shown:value};
+  const next=lang==='en'?translate(s.vi):s.vi;
+  s.shown=next;
+  if(next!==value) set(next);
+}
+
+function apply(){
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let node;
+  while(node=walker.nextNode()){
+    if(node.parentElement.closest('script,style')) continue;
+    const n=node;
+    update(n,'text',n.nodeValue,v=>n.nodeValue=v);
+  }
+  document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{
+    ['placeholder','aria-label','title'].forEach(a=>{
+      if(el.hasAttribute(a)) update(el,a,el.getAttribute(a),v=>el.setAttribute(a,v));
+    });
+  });
+}
+
+const btn=document.getElementById('langBtn');
+function showLang(){
+  document.documentElement.lang=lang;
+  btn.textContent=lang==='vi'?'EN':'VI';
+  btn.setAttribute('data-next',lang==='vi'?'English':'Tiếng Việt');
+  apply();
+  dispatchEvent(new Event('resize'));
+}
+btn.addEventListener('click',()=>{
+  lang=lang==='vi'?'en':'vi';
+  try{localStorage.setItem('lang',lang)}catch(e){}
+  showLang();
+});
+new MutationObserver(apply).observe(document.body,{childList:true,subtree:true,characterData:true});
+showLang();
+})();
