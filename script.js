@@ -1649,15 +1649,18 @@ $$('[data-count]').forEach(el=>{if(!el.closest('.rv')||el.closest('.hero-stats')
 /* =========================================================
    SHOP: lọc / sắp xếp
 ========================================================= */
-let cat='all', sortBy='def';
+let cat='all', sortBy='def', query='';
+const searchNorm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/\s+/g,' ').trim();
 function renderShop(animate=true){
   const grid=$('#shopGrid');
   const apply=()=>{
     let list=PRODUCTS.filter(p=>cat==='all'||p.cat===cat);
+    const q=searchNorm(query);
+    if(q){const words=q.split(' ');list=list.filter(p=>{const hay=searchNorm(p.name+' '+p.author);return words.every(w=>hay.includes(w))})}
     if(sortBy==='asc') list=[...list].sort((a,b)=>a.price-b.price);
     if(sortBy==='desc') list=[...list].sort((a,b)=>b.price-a.price);
-    grid.innerHTML=list.map((p,i)=>cardHTML(p,i,false)).join('');
-    $('#count').textContent=`Hiển thị ${list.length} cuốn sách`+(cat!=='all'?` trong "${CATS[cat]}"`:'');
+    grid.innerHTML=list.length?list.map((p,i)=>cardHTML(p,q?Math.min(i,10):i,false)).join(''):'<div class="empty-res"><h3>Không tìm thấy cuốn sách nào</h3><p>Thử từ khóa khác hoặc chọn dòng sách khác.</p></div>';
+    $('#count').textContent=`Hiển thị ${list.length} cuốn sách`+(cat!=='all'?` trong "${CATS[cat]}"`:'')+(q?` cho từ khóa "${query.trim()}"`:'');
     grid.classList.remove('swap');
   };
   if(!animate){apply();return}
@@ -1674,6 +1677,19 @@ $('#pills').addEventListener('click',e=>{
   cat=b.dataset.cat; updatePills(); renderShop();
 });
 $('#sort').addEventListener('change',e=>{sortBy=e.target.value;renderShop()});
+/* Thanh tìm kiếm */
+const sInput=$('#searchInput'), sClear=$('#searchClear'), sBar=$('#searchbar');
+let sTimer;
+function onSearch(){
+  query=sInput.value; sClear.hidden=!query; sBar.classList.toggle('has-val',!!query);
+  clearTimeout(sTimer); sTimer=setTimeout(()=>renderShop(false),160);
+}
+sInput.addEventListener('input',onSearch);
+sClear.addEventListener('click',()=>{sInput.value='';onSearch();sInput.focus()});
+sInput.addEventListener('keydown',e=>{if(e.key==='Escape'&&sInput.value){sInput.value='';onSearch()}});
+addEventListener('keydown',e=>{
+  if(e.key==='/'&&currentView==='shop'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){e.preventDefault();sInput.focus()}
+});
 renderShop(false);
 
 /* =========================================================

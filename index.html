@@ -123,6 +123,11 @@ body.has-cursor .cursor,body.has-cursor .cursor-dot{opacity:1}
 .btn-light::before{background:#f6f4ec}
 .btn-light:hover{color:#1b2e23}
 .btn-block{width:100%}
+/* ---------- Quick view buttons ---------- */
+.qv-actions{display:grid;gap:.8rem;margin-top:.4rem}
+.qv-actions .btn{width:100%;padding:1rem 1.4rem;white-space:normal;text-align:center}
+.qv-actions .btn svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
 .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:scale(0);animation:rip .8s ease-out forwards;pointer-events:none;z-index:-1}
 @keyframes rip{to{transform:scale(4);opacity:0}}
 
@@ -234,7 +239,7 @@ section{position:relative}
 .page-head{padding:10rem 0 3rem;text-align:center}
 .page-head .title{font-size:clamp(3rem,7vw,6.4rem)}
 .page-head .lead{margin:1.4rem auto 0}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:1.4rem;flex-wrap:wrap;margin-bottom:3.4rem}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:1.4rem;flex-wrap:wrap;margin-bottom:1.6rem}
 .pills{position:relative;display:flex;flex-wrap:wrap;gap:.2rem;padding:.35rem;border-radius:99px;background:var(--surface);border:1px solid var(--border)}
 .pill{position:relative;z-index:1;padding:.65rem 1.4rem;border-radius:99px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:400;transition:color .45s}
 .pill.on{color:var(--ivory)}
@@ -242,6 +247,23 @@ section{position:relative}
 .sort{display:flex;align-items:center;gap:.8rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
 .sort select{padding:.7rem 2.4rem .7rem 1.2rem;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--ink);outline:0;font-size:.8rem}
 .count{margin-bottom:2rem;font-size:.82rem;color:var(--muted)}
+/* ---------- Search bar ---------- */
+.searchbar{position:relative;display:flex;align-items:center;gap:.9rem;padding:.3rem .6rem .3rem 1.5rem;margin-bottom:2.6rem;border-radius:99px;background:var(--surface);border:1px solid var(--border);transition:border-color .4s,box-shadow .5s var(--ease)}
+.searchbar:hover{border-color:var(--gold)}
+.searchbar:focus-within{border-color:var(--rose);box-shadow:0 0 0 4px rgba(168,85,47,.14),0 20px 40px -24px var(--card-shadow)}
+.searchbar .sb-ico{width:20px;height:20px;flex:none;stroke:var(--muted);fill:none;stroke-width:1.7;stroke-linecap:round;transition:stroke .3s,transform .5s var(--ease)}
+.searchbar:focus-within .sb-ico{stroke:var(--rose);transform:scale(1.12) rotate(-8deg)}
+.searchbar input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:.98rem;padding:.85rem 0}
+.searchbar input::placeholder{color:var(--muted);font-style:italic;opacity:.85}
+.sb-clear{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--ink);font-size:.8rem;line-height:1;transition:background .3s,color .3s,transform .4s var(--ease)}
+.sb-clear:hover{background:var(--rose);color:#fff;transform:rotate(90deg)}
+.sb-clear[hidden]{display:none}
+.sb-kbd{flex:none;min-width:30px;padding:.2rem .6rem;margin-right:.5rem;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--muted);font:inherit;font-size:.78rem;text-align:center}
+.searchbar:focus-within .sb-kbd,.searchbar.has-val .sb-kbd{display:none}
+@media (hover:none){.sb-kbd{display:none}}
+.empty-res{grid-column:1/-1;text-align:center;padding:4rem 1rem 2rem;color:var(--muted)}
+.empty-res h3{font-size:1.5rem;color:var(--ink);margin-bottom:.6rem}
+
 
 /* ---------- UPGRADE 1: PRODUCT DETAIL PAGE + ZOOM ---------- */
 .pd-wrap{padding:8.5rem 0 5rem}
@@ -406,6 +428,17 @@ section{position:relative}
 .ship .bar{height:4px;border-radius:9px;background:var(--border);margin-top:.6rem;overflow:hidden}
 .ship .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--rose));transition:width 1s var(--ease)}
 .d-list{flex:1;overflow:auto;list-style:none;padding:0 2rem}
+.d-list .empty{padding:3rem 1rem}
+/* Thanh cuộn đồng bộ với giao diện Sáng / Tối */
+html{color-scheme:light}
+[data-theme="dark"]{color-scheme:dark}
+*{scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:99px;border:3px solid transparent;background-clip:content-box;opacity:.7}
+::-webkit-scrollbar-thumb:hover{background:var(--rose);background-clip:content-box}
+.d-list{scrollbar-gutter:stable}
+.d-list::-webkit-scrollbar{width:8px}
 .ci{display:grid;grid-template-columns:84px 1fr auto;gap:1.1rem;padding:1.4rem 0;border-bottom:1px solid var(--border);animation:ciIn .7s var(--ease) both}
 @keyframes ciIn{from{opacity:0;transform:translateX(40px)}}
 .ci-art{width:84px;aspect-ratio:4/5;border-radius:42px 42px 8px 8px;overflow:hidden}
@@ -483,6 +516,11 @@ section{position:relative}
 .cover b{font-family:'Lora',serif;font-size:1.3rem;line-height:1.15;color:var(--wine)}
 .cover small{font-size:.65rem;color:var(--muted);word-break:break-all}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Hộp Xem nhanh: hiện trọn bìa sách, không bị cắt */
+.panel .p-art{background:var(--cream)}
+.panel .p-art .cover{background:transparent;padding:0}
+.panel .p-art .cover img{inset:1.4rem;width:calc(100% - 2.8rem);height:calc(100% - 2.8rem);object-fit:contain;border-radius:10px;filter:drop-shadow(0 18px 24px rgba(20,30,24,.28))}
+@media(max-width:760px){.panel .p-art{min-height:380px}}
 .card-art,.pd-stage,.pd-thumb{aspect-ratio:2/3;border-radius:14px}
 .arch{aspect-ratio:2/3;width:min(380px,74vw);border-radius:18px}
 .ci-art{aspect-ratio:2/3;border-radius:8px}
@@ -656,6 +694,12 @@ select option:focus-visible{outline:1px solid var(--wine);outline-offset:-1px}
       <label class="sort">Sắp xếp
         <select id="sort"><option value="def">Nổi bật</option><option value="asc">Giá tăng dần</option><option value="desc">Giá giảm dần</option></select>
       </label>
+    </div>
+    <div class="searchbar" id="searchbar">
+      <svg class="sb-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="text" inputmode="search" enterkeyhint="search" placeholder="Tìm theo tên sách hoặc tác giả..." autocomplete="off" spellcheck="false" aria-label="Tìm sách">
+      <button type="button" class="sb-clear" id="searchClear" aria-label="Xóa tìm kiếm" hidden>✕</button>
+      <kbd class="sb-kbd">/</kbd>
     </div>
     <p class="count" id="count"></p>
     <div class="grid shop-grid" id="shopGrid" style="padding-bottom:8rem"></div>
@@ -876,10 +920,17 @@ select option:focus-visible{outline:1px solid var(--wine);outline-offset:-1px}
     <div class="wrap">
       <div style="text-align:center"><span class="eyebrow rv">Dòng thời gian</span><h2 class="title rv" style="--d:.1s">Những cột mốc <em>văn học</em></h2></div>
       <div class="timeline">
+        <div class="tl rv"><b>Đầu thế kỷ 19</b><h3>Truyện Kiều</h3><p>Kiệt tác thơ lục bát của Nguyễn Du, kể về cuộc đời nàng Kiều.</p></div>
         <div class="tl rv"><b>1936</b><h3>Số đỏ</h3><p>Tiểu thuyết trào phúng nổi tiếng của Vũ Trọng Phụng.</p></div>
+        <div class="tl rv"><b>1939</b><h3>Tắt đèn</h3><p>Ngô Tất Tố khắc họa cuộc sống khốn khó của người nông dân xưa.</p></div>
         <div class="tl rv"><b>1941</b><h3>Dế Mèn và Chí Phèo</h3><p>Tô Hoài và Nam Cao đem đến hai nhân vật quen thuộc với nhiều thế hệ.</p></div>
+        <div class="tl rv"><b>1943</b><h3>Lão Hạc</h3><p>Truyện ngắn xúc động của Nam Cao về tình thương và lòng tự trọng.</p></div>
         <div class="tl rv"><b>1957</b><h3>Đất rừng phương Nam</h3><p>Đoàn Giỏi đưa bạn đọc đến với sông nước và rừng tràm Nam Bộ.</p></div>
+        <div class="tl rv"><b>1990</b><h3>Mắt biếc</h3><p>Nguyễn Nhật Ánh kể câu chuyện tình đầu day dứt của Ngạn và Hà Lan.</p></div>
+        <div class="tl rv"><b>2008</b><h3>Cho tôi xin một vé đi tuổi thơ</h3><p>Hành trình trở về những ngày thơ ấu trong veo.</p></div>
         <div class="tl rv"><b>2010</b><h3>Tôi thấy hoa vàng trên cỏ xanh</h3><p>Câu chuyện tuổi thơ được yêu thích của Nguyễn Nhật Ánh.</p></div>
+        <div class="tl rv"><b>2015</b><h3>Hoa vàng lên màn ảnh</h3><p>Tôi thấy hoa vàng trên cỏ xanh được chuyển thể thành phim điện ảnh.</p></div>
+        <div class="tl rv"><b>2019</b><h3>Mắt biếc lên phim</h3><p>Phiên bản điện ảnh của Mắt biếc đến với khán giả cuối năm 2019.</p></div>
       </div>
     </div>
   </section>
@@ -950,8 +1001,8 @@ select option:focus-visible{outline:1px solid var(--wine);outline-offset:-1px}
       <p id="qvDesc" style="color:var(--muted)"></p>
       <div class="sizes" id="qvSizes"></div>
       <div class="p-meta"><span>📚 Văn học Việt Nam</span><span>🎁 Có gói quà</span></div>
-      <div style="display:flex;gap:.8rem;flex-wrap:wrap">
-        <button class="btn btn-primary" id="qvAdd" style="flex:1"><span>Thêm vào giỏ</span></button>
+      <div class="qv-actions">
+        <button class="btn btn-primary" id="qvAdd"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span>Thêm vào giỏ</span></button>
         <a href="#product-1" class="btn btn-line" id="qvDetailLink"><span>Xem trang chi tiết &amp; Zoom</span></a>
       </div>
     </div>
@@ -2640,15 +2691,18 @@ $$('[data-count]').forEach(el=>{if(!el.closest('.rv')||el.closest('.hero-stats')
 /* =========================================================
    SHOP: lọc / sắp xếp
 ========================================================= */
-let cat='all', sortBy='def';
+let cat='all', sortBy='def', query='';
+const searchNorm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/\s+/g,' ').trim();
 function renderShop(animate=true){
   const grid=$('#shopGrid');
   const apply=()=>{
     let list=PRODUCTS.filter(p=>cat==='all'||p.cat===cat);
+    const q=searchNorm(query);
+    if(q){const words=q.split(' ');list=list.filter(p=>{const hay=searchNorm(p.name+' '+p.author);return words.every(w=>hay.includes(w))})}
     if(sortBy==='asc') list=[...list].sort((a,b)=>a.price-b.price);
     if(sortBy==='desc') list=[...list].sort((a,b)=>b.price-a.price);
-    grid.innerHTML=list.map((p,i)=>cardHTML(p,i,false)).join('');
-    $('#count').textContent=`Hiển thị ${list.length} cuốn sách`+(cat!=='all'?` trong "${CATS[cat]}"`:'');
+    grid.innerHTML=list.length?list.map((p,i)=>cardHTML(p,q?Math.min(i,10):i,false)).join(''):'<div class="empty-res"><h3>Không tìm thấy cuốn sách nào</h3><p>Thử từ khóa khác hoặc chọn dòng sách khác.</p></div>';
+    $('#count').textContent=`Hiển thị ${list.length} cuốn sách`+(cat!=='all'?` trong "${CATS[cat]}"`:'')+(q?` cho từ khóa "${query.trim()}"`:'');
     grid.classList.remove('swap');
   };
   if(!animate){apply();return}
@@ -2665,6 +2719,19 @@ $('#pills').addEventListener('click',e=>{
   cat=b.dataset.cat; updatePills(); renderShop();
 });
 $('#sort').addEventListener('change',e=>{sortBy=e.target.value;renderShop()});
+/* Thanh tìm kiếm */
+const sInput=$('#searchInput'), sClear=$('#searchClear'), sBar=$('#searchbar');
+let sTimer;
+function onSearch(){
+  query=sInput.value; sClear.hidden=!query; sBar.classList.toggle('has-val',!!query);
+  clearTimeout(sTimer); sTimer=setTimeout(()=>renderShop(false),160);
+}
+sInput.addEventListener('input',onSearch);
+sClear.addEventListener('click',()=>{sInput.value='';onSearch();sInput.focus()});
+sInput.addEventListener('keydown',e=>{if(e.key==='Escape'&&sInput.value){sInput.value='';onSearch()}});
+addEventListener('keydown',e=>{
+  if(e.key==='/'&&currentView==='shop'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){e.preventDefault();sInput.focus()}
+});
 renderShop(false);
 
 /* =========================================================
@@ -3127,8 +3194,8 @@ const EN={
 'Tủ sách có ba dòng: kinh điển, thiếu nhi và hiện đại.':'There are three categories: classics, children and modern.','Dòng thời gian':'Timeline','Những cột mốc':'Milestones in','văn học':'literature',
 'Tiểu thuyết trào phúng nổi tiếng của Vũ Trọng Phụng.':'The famous satirical novel by Vũ Trọng Phụng.','Dế Mèn và Chí Phèo':'Dế Mèn and Chí Phèo','Tô Hoài và Nam Cao đem đến hai nhân vật quen thuộc với nhiều thế hệ.':'Tô Hoài and Nam Cao created two characters known to many generations.',
 'Đoàn Giỏi đưa bạn đọc đến với sông nước và rừng tràm Nam Bộ.':'Đoàn Giỏi takes readers to the rivers and cajuput forests of southern Vietnam.','Câu chuyện tuổi thơ được yêu thích của Nguyễn Nhật Ánh.':'A much-loved childhood story by Nguyễn Nhật Ánh.',
-'Hãy cùng xây dựng':'Let’s build','tủ sách của bạn':'your bookshelf','Tác giả trang web':'Website author','Lớp':'Class','Email liên hệ':'Contact email','Gửi lời nhắn cho tôi':'Send me a message',
-'Tìm sách':'Find a book','Mua làm quà':'Buy as a gift','Mua số lượng lớn':'Bulk order','Khác':'Other','Bạn cần gì?':'What do you need?','Ngày nhận':'Pickup date','Bạn mong muốn điều gì?':'What would you like?','Gửi yêu cầu':'Send request',
+'Đầu thế kỷ 19':'Early 19th century','Kiệt tác thơ lục bát của Nguyễn Du, kể về cuộc đời nàng Kiều.':'Nguyễn Du’s six-eight verse masterpiece, telling the life of Kiều.','Ngô Tất Tố khắc họa cuộc sống khốn khó của người nông dân xưa.':'Ngô Tất Tố portrays the hard life of peasants in the past.','Truyện ngắn xúc động của Nam Cao về tình thương và lòng tự trọng.':'Nam Cao’s moving short story about love and dignity.','Nguyễn Nhật Ánh kể câu chuyện tình đầu day dứt của Ngạn và Hà Lan.':'Nguyễn Nhật Ánh tells the bittersweet first love of Ngạn and Hà Lan.','Hành trình trở về những ngày thơ ấu trong veo.':'A journey back to the pure days of childhood.','Hoa vàng lên màn ảnh':'Yellow flowers on the big screen','Tôi thấy hoa vàng trên cỏ xanh được chuyển thể thành phim điện ảnh.':'Tôi thấy hoa vàng trên cỏ xanh was adapted into a feature film.','Mắt biếc lên phim':'Mắt biếc, the movie','Phiên bản điện ảnh của Mắt biếc đến với khán giả cuối năm 2019.':'The film version of Mắt biếc reached audiences in late 2019.','Hãy cùng xây dựng':'Let’s build','tủ sách của bạn':'your bookshelf','Tác giả trang web':'Website author','Lớp':'Class','Email liên hệ':'Contact email','Gửi lời nhắn cho tôi':'Send me a message',
+'Tìm sách':'Find a book','Tìm theo tên sách hoặc tác giả...':'Search by title or author...','Xóa tìm kiếm':'Clear search','Không tìm thấy cuốn sách nào':'No books found','Thử từ khóa khác hoặc chọn dòng sách khác.':'Try another keyword or category.','Mua làm quà':'Buy as a gift','Mua số lượng lớn':'Bulk order','Khác':'Other','Bạn cần gì?':'What do you need?','Ngày nhận':'Pickup date','Bạn mong muốn điều gì?':'What would you like?','Gửi yêu cầu':'Send request',
 'Tủ sách văn học Việt Nam — mỗi cuốn sách là một người bạn.':'Vietnamese literature shelf — every book is a friend.','Khám phá':'Explore',
 'Giỏ hàng của bạn':'Your cart','Mua thêm':'Buy','để được':'more to get','miễn phí giao hàng':'free delivery','🎉 Bạn đã được':'🎉 You now have','Giỏ hàng đang trống.':'Your cart is empty.','Hãy chọn một cuốn sách hay nhé.':'Pick a good book.','Tạm tính':'Subtotal','Tiến hành đặt hàng':'Checkout',
 '📚 Văn học Việt Nam':'📚 Vietnamese literature','🎁 Có gói quà':'🎁 Gift wrap available','Xem trang chi tiết & Zoom':'View details and zoom',
@@ -3140,7 +3207,7 @@ const EN={
 'Đã bật chế độ Nocturne Dark Luxury':'Dark mode on','Đã chuyển sang chế độ Ivory Daylight':'Light mode on','Đã đăng nhập tài khoản mẫu với 2 đơn hàng mẫu.':'Logged in to the demo account with 2 sample orders.','Đã đăng xuất khỏi tài khoản':'Logged out','Giỏ hàng đang trống — hãy chọn một cuốn sách nhé':'Your cart is empty — pick a book first','Cảm ơn bạn! Bạn đã đăng ký nhận bản tin.':'Thank you! You are subscribed.','Đã gửi lời nhắn. Cảm ơn bạn!':'Message sent. Thank you!'
 };
 const PATTERNS=[
-[/^Hiển thị (\d+) cuốn sách(.*)$/,(m,n,r)=>'Showing '+n+' books'+r.replace(/trong "(.+)"/,(x,c)=>'in "'+(EN[c]||c)+'"')],
+[/^Hiển thị (\d+) cuốn sách(.*)$/,(m,n,r)=>'Showing '+n+' books'+r.replace(/trong "([^"]+)"/,(x,c)=>'in "'+(EN[c]||c)+'"').replace(/cho từ khóa "(.*)"/,(x,k)=>' for "'+k+'"')],
 [/^Tác giả: (.+) · Dòng sách: (.+)$/,(m,a,c)=>'Author: '+a+' · Category: '+(EN[c]||c)],
 [/^(Bìa mềm|Bìa cứng) · (.+)$/,(m,s,w)=>EN[s]+' · '+(EN[w]||w)],
 [/^SL: (.+)$/,'Qty: $1'],
