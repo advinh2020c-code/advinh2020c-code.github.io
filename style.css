@@ -17,11 +17,13 @@
   --nav-bg:rgba(30,45,35,.8);
   --card-shadow:rgba(0,0,0,.5);
 }
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:vt-fade .32s ease both;mix-blend-mode:normal}
+@keyframes vt-fade{from{opacity:0}to{opacity:1}}
 
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:'Lora',serif;font-weight:300;background:var(--ivory);color:var(--ink);line-height:1.7;overflow-x:hidden;transition:background-color .5s,color .5s}
+body{font-family:'Lora',serif;font-weight:300;background:var(--ivory);color:var(--ink);line-height:1.7;overflow-x:hidden}
 body.lock{overflow:hidden}
 body.has-cursor,body.has-cursor *{cursor:none!important}
 h1,h2,h3,h4{font-family:'Lora',serif;font-weight:500;line-height:1.05}
@@ -577,3 +579,13 @@ select option:checked{background:var(--wine);color:var(--ivory)}
 select option::checkmark{display:none}
 select option:focus-visible{outline:1px solid var(--wine);outline-offset:-1px}
 @media(max-width:520px){.logo{font-size:1rem;letter-spacing:.08em;gap:.4rem;white-space:nowrap}.logo svg{width:30px;height:30px}.actions{gap:.25rem}.actions>*{width:38px;height:38px}.actions .user-pill{width:38px;height:38px}}
+
+/* ===== Theme switch: giảm lag ===== */
+.theme-switching *,.theme-switching *::before,.theme-switching *::after{transition:none!important}
+.cursor{view-transition-name:vt-cursor}
+.cursor-dot{view-transition-name:vt-cursor-dot}
+::view-transition-group(vt-cursor),::view-transition-group(vt-cursor-dot),
+::view-transition-old(vt-cursor),::view-transition-new(vt-cursor),
+::view-transition-old(vt-cursor-dot),::view-transition-new(vt-cursor-dot){animation:none}
+::view-transition-old(vt-cursor),::view-transition-old(vt-cursor-dot){display:none}
+.theme-switching .header,.theme-switching .nav,.theme-switching .glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}

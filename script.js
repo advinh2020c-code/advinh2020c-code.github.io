@@ -1379,32 +1379,36 @@ $('#storyArch').innerHTML=anh('gioithieu','Truyện Kiều');
 $('#featured').innerHTML=[1,4,11,5].map((id,i)=>cardHTML(byId(id),i,true)).join('');
 
 /* =========================================================
-   UPGRADE 3: DARK LUXURY THEME TOGGLE (Circular View Transition)
+   UPGRADE 3: DARK LUXURY THEME TOGGLE (Crossfade View Transition)
 ========================================================= */
 function applyTheme(theme){
   document.documentElement.setAttribute('data-theme',theme);
-  localStorage.setItem('sv_theme',theme);
+  try{localStorage.setItem('sv_theme',theme)}catch(e){}
 }
 applyTheme(localStorage.getItem('sv_theme')||'light');
 
+let themeBusy=false;
 $('#themeBtn').addEventListener('click',e=>{
-  const next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
-  const r=e.currentTarget.getBoundingClientRect();
-  const x=r.left+r.width/2, y=r.top+r.height/2;
-  const maxR=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  if(themeBusy) return;
+  const root=document.documentElement;
+  const next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+  const msg=next==='dark'?'Đã bật chế độ Nocturne Dark Luxury':'Đã chuyển sang chế độ Ivory Daylight';
+
+  themeBusy=true;
+  root.classList.add('theme-switching'); /* tắt mọi transition con trong lúc đổi theme */
+  const finish=()=>{
+    root.classList.remove('theme-switching');
+    themeBusy=false;
+    toast(msg); /* toast sau khi hiệu ứng xong, không tranh GPU với view transition */
+  };
 
   if(document.startViewTransition&&!reduce){
     const vt=document.startViewTransition(()=>applyTheme(next));
-    vt.ready.then(()=>{
-      document.documentElement.animate(
-        {clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${maxR}px at ${x}px ${y}px)`]},
-        {duration:750,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'}
-      );
-    });
+    vt.finished.then(finish,finish);
   }else{
     applyTheme(next);
+    requestAnimationFrame(()=>requestAnimationFrame(finish));
   }
-  toast(next==='dark'?'Đã bật chế độ Nocturne Dark Luxury':'Đã chuyển sang chế độ Ivory Daylight');
 });
 
 /* =========================================================

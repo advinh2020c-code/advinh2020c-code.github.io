@@ -77,20 +77,30 @@ function update(obj,name,value,set){
   if(next!==value) set(next);
 }
 
-function apply(){
-  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+function applyAttrs(el){
+  ['placeholder','aria-label','title'].forEach(a=>{
+    if(el.hasAttribute(a)) update(el,a,el.getAttribute(a),v=>el.setAttribute(a,v));
+  });
+}
+function applyTo(root){
+  if(root.nodeType===3){
+    const p=root.parentElement;
+    if(!p||p.closest('script,style')) return;
+    update(root,'text',root.nodeValue,v=>root.nodeValue=v);
+    return;
+  }
+  if(root.nodeType!==1||root.closest('script,style')) return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   let node;
   while(node=walker.nextNode()){
     if(node.parentElement.closest('script,style')) continue;
     const n=node;
     update(n,'text',n.nodeValue,v=>n.nodeValue=v);
   }
-  document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{
-    ['placeholder','aria-label','title'].forEach(a=>{
-      if(el.hasAttribute(a)) update(el,a,el.getAttribute(a),v=>el.setAttribute(a,v));
-    });
-  });
+  applyAttrs(root);
+  root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(applyAttrs);
 }
+function apply(){applyTo(document.body)}
 
 const btn=document.getElementById('langBtn');
 function showLang(){
@@ -105,6 +115,17 @@ btn.addEventListener('click',()=>{
   try{localStorage.setItem('lang',lang)}catch(e){}
   showLang();
 });
-new MutationObserver(apply).observe(document.body,{childList:true,subtree:true,characterData:true});
+let pending=[],raf=0;
+new MutationObserver(muts=>{
+  if(lang!=='en') return; /* tiếng Việt là bản gốc: không cần quét lại DOM */
+  for(const m of muts){
+    if(m.type==='characterData') pending.push(m.target);
+    else m.addedNodes.forEach(n=>pending.push(n));
+  }
+  if(!raf) raf=requestAnimationFrame(()=>{
+    raf=0; const list=pending; pending=[];
+    list.forEach(n=>{if(n.isConnected) applyTo(n)});
+  });
+}).observe(document.body,{childList:true,subtree:true,characterData:true});
 showLang();
 })();
