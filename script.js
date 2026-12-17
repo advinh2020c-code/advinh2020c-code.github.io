@@ -417,8 +417,8 @@ const REAL_IMAGES = {
     'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7D12Ka-keW5mFguR75slAT9cbu45UjN6DYgeU1OgtV0NyD3LHxQVJTmo&s=10'
   ],
   'sach99': [
-    'https://www.netabooks.vn/Data/Sites/1/Product/36065/khoc-tham-cha-con-nghia-nang.jpg',
-    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_8H-OyHGHUIFexrfJDuHfv08UKOUGjjwcn-qepgqjplTRbnwdBNQ1H0Ko&s=10'
+    'https://www.sachbaokhang.vn/uploads/files/2024/05/17/z5450413369191_a8a444d0ee48cd3a83cf7fa533ff22fa.jpg',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL1D4OTHXOTXP1abIhG0Q8zcGIaJrhqk-jIQhfJfEgYPRZAeeLW32UHm4&s=10'
   ],
   'sach100': [
     'https://nxbhcm.com.vn/Image/Biasach/khoc-tham-cha-con-nghia-nang.jpg',
