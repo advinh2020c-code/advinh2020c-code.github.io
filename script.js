@@ -1726,7 +1726,7 @@ function addToCart(id,size='M',from,qty=1,wrap='none',note=''){
   else cart.push({id:+id,size,wrap,note,qty});
   save(); fly(from);
   setTimeout(()=>{renderCart();const b=$('#badge');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')},reduce?0:700);
-  toast(`Đã thêm “${byId(id).name}” vào giỏ hàng`);
+  toast(`Đã thêm “${byId(id).name}” vào giỏ hàng`,'success','Đã thêm vào giỏ');
 }
 $('#cartList').addEventListener('click',e=>{
   const li=e.target.closest('.ci'); if(!li) return;
@@ -1864,7 +1864,7 @@ $('#loginForm').addEventListener('submit',e=>{
   seedSampleOrdersIfEmpty(u.email);
   saveAuth();
   renderAccountView();
-  toast(`Chào mừng trở lại, ${u.name}!`);
+  toast(`Chào mừng trở lại, ${u.name}!`,'success','Đăng nhập thành công');
 });
 
 $('#registerForm').addEventListener('submit',e=>{
@@ -1882,7 +1882,7 @@ $('#registerForm').addEventListener('submit',e=>{
   saveAuth();
   renderAccountView();
   
-  toast(`Tạo tài khoản thành công! Chào mừng ${u.name}.`);
+  toast(`Tạo tài khoản thành công! Chào mừng ${u.name}.`,'success','Tạo tài khoản thành công');
 });
 
 $('#logoutBtn').addEventListener('click',()=>{
@@ -2001,17 +2001,31 @@ $('#coBack').onclick=()=>{closeAll();location.hash='shop'};
    TOAST + FORMS + MOBILE MENU + TESTIMONIALS
 ========================================================= */
 let tt;
-function toast(msg){
-  const t=$('#toast'); t.textContent=msg; t.classList.add('show');
-  clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2900);
+const TOAST_ICONS={
+  success:'<svg viewBox="0 0 24 24"><circle class="c" cx="12" cy="12" r="10"/><path class="k" d="M7.5 12.5l3 3 6-6.5"/></svg>',
+  error:'<svg viewBox="0 0 24 24"><circle class="c" cx="12" cy="12" r="10"/><path class="k" d="M12 7.5v5.5M12 16.5h.01"/></svg>',
+  info:'<svg viewBox="0 0 24 24"><circle class="c" cx="12" cy="12" r="10"/><path class="k" d="M12 11v5.5M12 7.5h.01"/></svg>'
+};
+const TOAST_TITLES={success:'Thành công',error:'Có lỗi xảy ra',info:'Thông báo'};
+function hideToast(){clearTimeout(tt);$('#toast').classList.remove('show','run')}
+function toast(msg,type='info',title){
+  const t=$('#toast');
+  t.classList.remove('success','error','info','run'); t.classList.add(type);
+  $('.t-ico',t).innerHTML=TOAST_ICONS[type]||TOAST_ICONS.info;
+  $('.t-title',t).textContent=title||TOAST_TITLES[type]||TOAST_TITLES.info;
+  $('.t-msg',t).textContent=msg;
+  void t.offsetWidth;
+  t.classList.add('show','run');
+  clearTimeout(tt); tt=setTimeout(hideToast,3600);
 }
-$('#newsForm').addEventListener('submit',e=>{e.preventDefault();toast('Cảm ơn bạn! Bạn đã đăng ký nhận bản tin.');e.target.reset();});
+$('#toast .t-x').addEventListener('click',hideToast);
+$('#newsForm').addEventListener('submit',e=>{e.preventDefault();toast('Cảm ơn bạn! Bạn đã đăng ký nhận bản tin.','success','Đăng ký thành công');e.target.reset();});
 /* Gửi email thật qua Google Apps Script — dán URL ứng dụng web (kết thúc bằng /exec) vào dòng dưới */
 const GAS_URL='https://script.google.com/macros/s/AKfycbzwxHePZoLPbCmlpTsRYLoGY_grlMDVtaR9ksTHi0P2bG4l_UQnzfHJKscniskETXXoEQ/exec';
 $('#contactForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const form=e.target, btn=form.querySelector('button');
-  if(!GAS_URL){toast('Chưa cấu hình URL Apps Script để gửi email.');return;}
+  if(!GAS_URL){toast('Chưa cấu hình URL Apps Script để gửi email.','error');return;}
   const label=btn.querySelector('span'), old=label.textContent;
   btn.disabled=true; label.textContent='Đang gửi...';
   try{
@@ -2025,14 +2039,16 @@ $('#contactForm').addEventListener('submit',async e=>{
       })
     });
     const data=await res.json();
-    if(data.success){toast('Đã gửi lời nhắn. Cảm ơn bạn!');form.reset();}
+    if(data.success){form.reset();form.style.minHeight=form.offsetHeight+'px';form.classList.add('sent');}
     else{toast('Gửi không thành công, vui lòng thử lại.');}
   }catch(err){
-    toast('Không gửi được, vui lòng thử lại.');
+    toast('Không gửi được, vui lòng thử lại.','error','Gửi thất bại');
   }finally{
     btn.disabled=false; label.textContent=old;
   }
 });
+
+$('#formAgain').addEventListener('click',()=>{const f=$('#contactForm');f.classList.remove('sent');f.style.minHeight='';$('#cn').focus()});
 
 function closeMobile(){$('#mobileMenu').classList.remove('open');unlock()}
 $('#burger').onclick=()=>{const m=$('#mobileMenu');m.classList.toggle('open');m.classList.contains('open')?lock():unlock()};
