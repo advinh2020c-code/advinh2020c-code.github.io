@@ -2107,6 +2107,8 @@ let lastY=0,ticking=false;
 function onScroll(){
   const y=scrollY, h=document.documentElement.scrollHeight-innerHeight;
   $('.progress').style.transform=`scaleX(${h>0?y/h:0})`;
+  const tt=$('#toTop');
+  if(tt){tt.classList.toggle('show',y>600);tt.style.setProperty('--p',h>0?Math.min(1,y/h):0)}
   const hd=$('#header');
   hd.classList.toggle('scrolled',y>30);
   hd.classList.toggle('hide',y>lastY&&y>400&&!document.body.classList.contains('lock'));
@@ -2118,6 +2120,7 @@ function onScroll(){
   ticking=false;
 }
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+$('#toTop')?.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
 addEventListener('resize',()=>{updateNav();if(currentView==='shop')updatePills()});
 
 /* =========================================================

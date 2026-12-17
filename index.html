@@ -72,6 +72,15 @@ body.has-cursor .cursor,body.has-cursor .cursor-dot{opacity:1}
 .cursor.hover{width:76px;height:76px;margin:-38px 0 0 -38px;background:rgba(168,85,47,.14);border-color:var(--gold)}
 .cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--gold);border-radius:50%}
 .progress{position:fixed;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),var(--rose));transform:scaleX(0);transform-origin:left;z-index:1100}
+.to-top{position:fixed;right:clamp(1rem,2.5vw,2rem);bottom:clamp(1rem,2.5vw,2rem);width:60px;height:60px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:var(--surface);color:var(--wine);box-shadow:0 14px 34px -12px var(--card-shadow);z-index:900;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(16px) scale(.85);transition:opacity .4s,transform .5s var(--ease),visibility 0s .5s,background .4s,color .4s}
+.to-top.show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.to-top:hover{background:var(--wine);color:var(--ivory)}
+.to-top:hover .arr{transform:translateY(-2px)}
+.to-top .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.to-top .ring circle{fill:none;stroke-width:2}
+.to-top .ring .bg{stroke:var(--border)}
+.to-top .ring .fg{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:138.23px;stroke-dashoffset:calc(138.23px*(1 - var(--p,0)))}
+.to-top .arr{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--ease)}
 
 /* ---------- Header ---------- */
 .header{position:fixed;top:0;left:0;right:0;z-index:1000;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1.3rem 4vw;transition:transform .6s var(--ease),background .5s,padding .5s,box-shadow .5s}
@@ -1096,6 +1105,11 @@ select option:focus-visible{outline:1px solid var(--wine);outline-offset:-1px}
   <button type="button" class="t-x" aria-label="Đóng">✕</button>
   <i class="t-bar"></i>
 </div>
+
+<button type="button" class="to-top" id="toTop" aria-label="Lên đầu trang" title="Lên đầu trang">
+  <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="bg" cx="24" cy="24" r="22"/><circle class="fg" cx="24" cy="24" r="22"/></svg>
+  <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 
 <script>
 /* =========================================================
@@ -3208,6 +3222,8 @@ let lastY=0,ticking=false;
 function onScroll(){
   const y=scrollY, h=document.documentElement.scrollHeight-innerHeight;
   $('.progress').style.transform=`scaleX(${h>0?y/h:0})`;
+  const tt=$('#toTop');
+  if(tt){tt.classList.toggle('show',y>600);tt.style.setProperty('--p',h>0?Math.min(1,y/h):0)}
   const hd=$('#header');
   hd.classList.toggle('scrolled',y>30);
   hd.classList.toggle('hide',y>lastY&&y>400&&!document.body.classList.contains('lock'));
@@ -3219,6 +3235,7 @@ function onScroll(){
   ticking=false;
 }
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+$('#toTop')?.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
 addEventListener('resize',()=>{updateNav();if(currentView==='shop')updatePills()});
 
 /* =========================================================
@@ -3277,7 +3294,7 @@ const EN={
 'Cảm ơn bạn đã tin tưởng Sách Việt. Mã đơn':'Thank you for choosing Sách Việt. Order','đã được lưu vào Lịch sử đơn hàng của bạn.':'has been saved to your order history.','Xem lịch sử đơn hàng':'View order history','Tiếp tục mua sắm':'Continue shopping',
 'Đã xác nhận':'Confirmed','Đang đóng gói':'Packing','Đang giao':'Shipping','Hoàn tất':'Done','Đơn mẫu':'Sample order','✦ Đã xác nhận':'✦ Confirmed','✦ Đã giao (đơn mẫu)':'✦ Delivered (sample)','✦ Đang đóng gói (đơn mẫu)':'✦ Packing (sample)',
 'Lời chúc:':'Message:','Tổng cộng:':'Total:','Đặt lại đơn này':'Reorder','Bạn chưa có đơn nào. Hãy khám phá tủ sách nhé.':'No orders yet. Go explore the books.',
-'Đổi giao diện Sáng / Tối':'Switch light / dark mode','Chế độ Dark Luxury':'Dark mode','Giỏ hàng':'Cart','Nhập lời nhắn (VD: Chúc bạn đọc sách vui)...':'Write a message (e.g. Happy reading)...','Giảm':'Decrease','Tăng':'Increase','Đóng':'Close',
+'Đổi giao diện Sáng / Tối':'Switch light / dark mode','Chế độ Dark Luxury':'Dark mode','Giỏ hàng':'Cart','Nhập lời nhắn (VD: Chúc bạn đọc sách vui)...':'Write a message (e.g. Happy reading)...','Giảm':'Decrease','Tăng':'Increase','Đóng':'Close','Lên đầu trang':'Back to top',
 'Đã bật chế độ Nocturne Dark Luxury':'Dark mode on','Đã chuyển sang chế độ Ivory Daylight':'Light mode on','Đã đăng nhập tài khoản mẫu với 2 đơn hàng mẫu.':'Logged in to the demo account with 2 sample orders.','Đã đăng xuất khỏi tài khoản':'Logged out','Giỏ hàng đang trống — hãy chọn một cuốn sách nhé':'Your cart is empty — pick a book first','Cảm ơn bạn! Bạn đã đăng ký nhận bản tin.':'Thank you! You are subscribed.','Đã gửi lời nhắn. Cảm ơn bạn!':'Message sent. Thank you!'
 };
 const PATTERNS=[

@@ -39,7 +39,7 @@ const EN={
 'Cảm ơn bạn đã tin tưởng Sách Việt. Mã đơn':'Thank you for choosing Sách Việt. Order','đã được lưu vào Lịch sử đơn hàng của bạn.':'has been saved to your order history.','Xem lịch sử đơn hàng':'View order history','Tiếp tục mua sắm':'Continue shopping',
 'Đã xác nhận':'Confirmed','Đang đóng gói':'Packing','Đang giao':'Shipping','Hoàn tất':'Done','Đơn mẫu':'Sample order','✦ Đã xác nhận':'✦ Confirmed','✦ Đã giao (đơn mẫu)':'✦ Delivered (sample)','✦ Đang đóng gói (đơn mẫu)':'✦ Packing (sample)',
 'Lời chúc:':'Message:','Tổng cộng:':'Total:','Đặt lại đơn này':'Reorder','Bạn chưa có đơn nào. Hãy khám phá tủ sách nhé.':'No orders yet. Go explore the books.',
-'Đổi giao diện Sáng / Tối':'Switch light / dark mode','Chế độ Dark Luxury':'Dark mode','Giỏ hàng':'Cart','Nhập lời nhắn (VD: Chúc bạn đọc sách vui)...':'Write a message (e.g. Happy reading)...','Giảm':'Decrease','Tăng':'Increase','Đóng':'Close',
+'Đổi giao diện Sáng / Tối':'Switch light / dark mode','Chế độ Dark Luxury':'Dark mode','Giỏ hàng':'Cart','Nhập lời nhắn (VD: Chúc bạn đọc sách vui)...':'Write a message (e.g. Happy reading)...','Giảm':'Decrease','Tăng':'Increase','Đóng':'Close','Lên đầu trang':'Back to top',
 'Đã bật chế độ Nocturne Dark Luxury':'Dark mode on','Đã chuyển sang chế độ Ivory Daylight':'Light mode on','Đã đăng nhập tài khoản mẫu với 2 đơn hàng mẫu.':'Logged in to the demo account with 2 sample orders.','Đã đăng xuất khỏi tài khoản':'Logged out','Giỏ hàng đang trống — hãy chọn một cuốn sách nhé':'Your cart is empty — pick a book first','Cảm ơn bạn! Bạn đã đăng ký nhận bản tin.':'Thank you! You are subscribed.','Đã gửi lời nhắn. Cảm ơn bạn!':'Message sent. Thank you!'
 };
 const PATTERNS=[
