@@ -2025,11 +2025,12 @@ function toast(msg,type='info',title){
 $('#toast .t-x').addEventListener('click',hideToast);
 $('#newsForm').addEventListener('submit',e=>{e.preventDefault();toast('Cảm ơn bạn! Bạn đã đăng ký nhận bản tin.','success','Đăng ký thành công');e.target.reset();});
 /* Gửi email thật qua Google Apps Script — dán URL ứng dụng web (kết thúc bằng /exec) vào dòng dưới */
-const GAS_URL='https://script.google.com/macros/s/AKfycbzwxHePZoLPbCmlpTsRYLoGY_grlMDVtaR9ksTHi0P2bG4l_UQnzfHJKscniskETXXoEQ/exec';
+const GAS_URL='https://script.google.com/macros/s/AKfycbwBzFIauqAMfrQh6V4eZU9FD8dW1vCtVQ1Uqxjqf-kRpCN9UrW-lkxOLM9ZaUWdN1A/exec';
 $('#contactForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const form=e.target, btn=form.querySelector('button');
   if(!GAS_URL){toast('Chưa cấu hình URL Apps Script để gửi email.','error');return;}
+  if($('#cw').value){form.reset();form.style.minHeight=form.offsetHeight+'px';form.classList.add('sent');return;} /* honeypot: bot điền ô ẩn → bỏ qua, giả vờ thành công */
   const label=btn.querySelector('span'), old=label.textContent;
   btn.disabled=true; label.textContent='Đang gửi...';
   try{
@@ -2039,7 +2040,8 @@ $('#contactForm').addEventListener('submit',async e=>{
         name:$('#cn').value,
         phone:$('#cp').value,
         email:$('#ce').value,
-        message:$('#cm').value
+        message:$('#cm').value,
+        website:$('#cw').value
       })
     });
     const data=await res.json();

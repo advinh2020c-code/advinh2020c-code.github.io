@@ -427,11 +427,12 @@
         <div class="form-main">
         <h3>Gửi lời nhắn cho tôi</h3>
         <div class="row">
-          <div class="field"><input id="cn" placeholder=" " required><label for="cn">Họ và tên</label></div>
-          <div class="field"><input id="cp" type="tel" placeholder=" " required><label for="cp">Số điện thoại</label></div>
+          <div class="field"><input id="cn" placeholder=" " required maxlength="100"><label for="cn">Họ và tên</label></div>
+          <div class="field"><input id="cp" type="tel" placeholder=" " required maxlength="20"><label for="cp">Số điện thoại</label></div>
         </div>
-        <div class="field"><input id="ce" type="email" placeholder=" " required><label for="ce">Email</label></div>
-        <div class="field"><textarea id="cm" rows="3" placeholder=" " required></textarea><label for="cm">Bạn mong muốn điều gì?</label></div>
+        <div class="field"><input id="ce" type="email" placeholder=" " required maxlength="100"><label for="ce">Email</label></div>
+        <div class="field"><textarea id="cm" rows="3" placeholder=" " required maxlength="2000"></textarea><label for="cm">Bạn mong muốn điều gì?</label></div>
+        <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Website<input id="cw" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <button class="btn btn-primary btn-block magnetic"><span>Gửi yêu cầu</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6l6 6-6 6"/></svg></button>
         </div>
         <div class="form-done" role="status" aria-live="polite">
