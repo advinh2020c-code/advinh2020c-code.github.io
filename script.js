@@ -1079,9 +1079,9 @@ function anh(file,title){
     pair = TRONG_POOL[idx % TRONG_POOL.length] || REAL_IMAGES['trong'];
   }
   if(pair){
-    return `<div class="cover"><b>${title}</b><img loading="lazy" src="${pair[0]}" data-fb="${pair[1]}" alt="${title}" referrerpolicy="no-referrer" onerror="thuAnhKhac(this)"></div>`;
+    return `<div class="cover"><b>${title}</b><img loading="lazy" decoding="async" src="${pair[0]}" data-fb="${pair[1]}" alt="${title}" referrerpolicy="no-referrer" onerror="thuAnhKhac(this)"></div>`;
   }
-  return `<div class="cover"><b>${title}</b><small>images/${file}.jpg</small><img loading="lazy" src="images/${file}.jpg" alt="${title}" onerror="thuAnhKhac(this)"></div>`;
+  return `<div class="cover"><b>${title}</b><small>images/${file}.jpg</small><img loading="lazy" decoding="async" src="images/${file}.jpg" alt="${title}" onerror="thuAnhKhac(this)"></div>`;
 }
 function thuAnhKhac(img){
   if(img.dataset.fb && img.src !== img.dataset.fb){
@@ -1655,22 +1655,42 @@ $$('[data-count]').forEach(el=>{if(!el.closest('.rv')||el.closest('.hero-stats')
 ========================================================= */
 let cat='all', sortBy='def', query='';
 const searchNorm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/\s+/g,' ').trim();
+const SHOP_PAGE=24, IO_OK='IntersectionObserver' in window;
+const SEARCH_IDX=new Map(PRODUCTS.map(p=>[p.id,searchNorm(p.name+' '+p.author)]));
+let shopList=[], shopShown=0, shopTimer=0;
+const shopMore=$('#shopMore');
+function paintMore(){
+  const old=IO_OK?SHOP_PAGE:shopList.length, next=shopList.slice(shopShown,shopShown+old);
+  if(!next.length) return;
+  $('#shopGrid').insertAdjacentHTML('beforeend',next.map((p,i)=>cardHTML(p,i%12,false)).join(''));
+  shopShown+=next.length;
+}
 function renderShop(animate=true){
   const grid=$('#shopGrid');
   const apply=()=>{
     let list=PRODUCTS.filter(p=>cat==='all'||p.cat===cat);
     const q=searchNorm(query);
-    if(q){const words=q.split(' ');list=list.filter(p=>{const hay=searchNorm(p.name+' '+p.author);return words.every(w=>hay.includes(w))})}
+    if(q){const words=q.split(' ');list=list.filter(p=>{const hay=SEARCH_IDX.get(p.id);return words.every(w=>hay.includes(w))})}
     if(sortBy==='asc') list=[...list].sort((a,b)=>a.price-b.price);
     if(sortBy==='desc') list=[...list].sort((a,b)=>b.price-a.price);
-    grid.innerHTML=list.length?list.map((p,i)=>cardHTML(p,q?Math.min(i,10):i,false)).join(''):'<div class="empty-res"><h3>Không tìm thấy cuốn sách nào</h3><p>Thử từ khóa khác hoặc chọn dòng sách khác.</p></div>';
+    shopList=list; shopShown=0;
+    grid.innerHTML=list.length?'':'<div class="empty-res"><h3>Không tìm thấy cuốn sách nào</h3><p>Thử từ khóa khác hoặc chọn dòng sách khác.</p></div>';
+    paintMore();
     $('#count').textContent=`Hiển thị ${list.length} cuốn sách`+(cat!=='all'?` trong "${CATS[cat]}"`:'')+(q?` cho từ khóa "${query.trim()}"`:'');
     grid.classList.remove('swap');
   };
+  clearTimeout(shopTimer);
   if(!animate){apply();return}
   grid.classList.add('swap');
-  setTimeout(apply,380);
+  shopTimer=setTimeout(apply,380);
 }
+/* Tự tải thêm khi cuộn gần cuối; nút "Xem thêm" là phương án dự phòng */
+function fillShop(){
+  if(!shopMore.offsetParent||shopShown>=shopList.length) return;
+  if(shopMore.getBoundingClientRect().top<innerHeight+700){paintMore();requestAnimationFrame(fillShop)}
+}
+if('IntersectionObserver' in window) new IntersectionObserver(es=>{if(es[0].isIntersecting) fillShop()},{rootMargin:'700px 0px'}).observe(shopMore);
+
 function updatePills(){
   const on=$('#pills .pill.on'), bg=$('#pills .pill-bg');
   if(on){bg.style.width=on.offsetWidth+'px';bg.style.transform=`translateX(${on.offsetLeft}px)`}
@@ -2089,10 +2109,15 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
   });
   document.addEventListener('mouseout',e=>{const m=e.target.closest('.magnetic');if(m&&!m.contains(e.relatedTarget)){m.style.transition='transform .7s '+getComputedStyle(document.documentElement).getPropertyValue('--ease');m.style.transform='';setTimeout(()=>m.style.transition='',700)}});
 
+  let tiltEv=null, tiltRaf=0;
   document.addEventListener('mousemove',e=>{
-    const t=e.target.closest('[data-tilt]'); if(!t) return;
-    const r=t.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-    t.style.setProperty('--ry',(x*10).toFixed(2)+'deg');t.style.setProperty('--rx',(-y*10).toFixed(2)+'deg');
+    if(!e.target.closest('[data-tilt]')) return;
+    tiltEv=e; if(tiltRaf) return;
+    tiltRaf=requestAnimationFrame(()=>{
+      tiltRaf=0; const ev=tiltEv, t=ev.target.closest('[data-tilt]'); if(!t) return;
+      const r=t.getBoundingClientRect(), x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
+      t.style.setProperty('--ry',(x*10).toFixed(2)+'deg');t.style.setProperty('--rx',(-y*10).toFixed(2)+'deg');
+    });
   });
   document.addEventListener('mouseout',e=>{const t=e.target.closest('[data-tilt]');if(t&&!t.contains(e.relatedTarget)){t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')}});
 

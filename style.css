@@ -179,7 +179,8 @@ section{position:relative}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:3.2rem 1.8rem;transition:opacity .4s,transform .5s var(--ease)}
 .grid.swap{opacity:0;transform:translateY(16px)}
 .card{display:flex;flex-direction:column;gap:1.1rem}
-.view.active .shop-grid .card{animation:cardIn 1s var(--ease) both;animation-delay:calc(var(--i)*70ms)}
+.view.active .shop-grid .card{animation:cardIn .7s var(--ease) both;animation-delay:calc(var(--i)*55ms)}
+.shop-more{display:flex;justify-content:center;padding:3rem 0 8rem;min-height:1px}
 @keyframes cardIn{from{opacity:0;transform:translateY(50px) scale(.96)}}
 .card-art{position:relative;aspect-ratio:4/5;border-radius:150px 150px 18px 18px;overflow:hidden;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease),box-shadow .6s;box-shadow:0 20px 40px -25px var(--card-shadow);cursor:pointer}
 .card-art:hover{box-shadow:0 40px 60px -25px var(--card-shadow)}
