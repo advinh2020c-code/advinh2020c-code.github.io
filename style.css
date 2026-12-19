@@ -238,13 +238,18 @@ section{position:relative}
 .page-head{padding:10rem 0 3rem;text-align:center}
 .page-head .title{font-size:clamp(3rem,7vw,6.4rem)}
 .page-head .lead{margin:1.4rem auto 0}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:1.4rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.toolbar{display:flex;justify-content:space-between;align-items:stretch;gap:1.4rem;flex-wrap:wrap;margin-bottom:1.6rem}
 .pills{position:relative;display:flex;flex-wrap:wrap;gap:.2rem;padding:.35rem;border-radius:99px;background:var(--surface);border:1px solid var(--border)}
 .pill{position:relative;z-index:1;padding:.65rem 1.4rem;border-radius:99px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:400;transition:color .45s}
 .pill.on{color:var(--ivory)}
 .pills .pill-bg{position:absolute;top:.35rem;bottom:.35rem;left:0;border-radius:99px;background:var(--wine);transition:transform .7s var(--ease),width .7s var(--ease)}
-.sort{display:flex;align-items:center;gap:.8rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
-.sort select{padding:.7rem 2.4rem .7rem 1.2rem;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--ink);outline:0;font-size:.8rem}
+.sort{display:flex;align-items:center;gap:.9rem;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+.sort select{align-self:stretch;display:inline-flex;align-items:center;justify-content:space-between;gap:1rem;min-width:11rem;padding:0 1.5rem;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--ink);outline:0;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:border-color .3s,background .3s}
+.sort select:hover{border-color:var(--wine)}
+.sort select:focus-visible{border-color:var(--wine);outline:1px solid var(--wine);outline-offset:2px}
+.sort select::picker-icon{content:"";width:.45rem;height:.45rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .35s var(--ease)}
+.sort select:open::picker-icon{transform:rotate(225deg) translate(-2px,-2px)}
+.sort select option{text-transform:none;letter-spacing:.02em;font-size:.85rem}
 .count{margin-bottom:2rem;font-size:.82rem;color:var(--muted)}
 /* ---------- Search bar ---------- */
 .searchbar{position:relative;display:flex;align-items:center;gap:.9rem;padding:.3rem .6rem .3rem 1.5rem;margin-bottom:2.6rem;border-radius:99px;background:var(--surface);border:1px solid var(--border);transition:border-color .4s,box-shadow .5s var(--ease)}

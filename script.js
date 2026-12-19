@@ -1732,7 +1732,7 @@ function renderCart(){
   $('#ship').innerHTML=(left>0?`Mua thêm <b>${money(left)}</b> để được <b>miễn phí giao hàng</b>`:`🎉 Bạn đã được <b>miễn phí giao hàng</b>`)+`<div class="bar"><i style="width:${Math.min(100,total/FREE*100)}%"></i></div>`;
   list.innerHTML=cart.length?cart.map(i=>{
     const p=byId(i.id), w=i.wrap||'none';
-    return `<li class="ci" data-key="${i.id}-${i.size}-${w}"><div class="ci-art">${art(p)}</div><div class="ci-info"><h4><a href="#product-${p.id}">${p.name}</a></h4><small>${SIZES[i.size].label} · ${WRAPS[w].label}</small>${i.note?`<small style="color:var(--rose)">💌 “${i.note}”</small>`:''}<div class="qty"><button data-dec aria-label="Giảm">−</button><span>${i.qty}</span><button data-inc aria-label="Tăng">+</button></div></div><div class="ci-right"><b>${money(priceOf(p,i.size,w)*i.qty)}</b><button data-rm>Xóa</button></div></li>`;
+    return `<li class="ci" data-key="${i.id}-${i.size}-${w}"><div class="ci-art">${art(p)}</div><div class="ci-info"><h4><a href="#product-${p.id}">${p.name}</a></h4><small>${SIZES[i.size].label} · ${WRAPS[w].label}</small>${i.note?`<small style="color:var(--rose)">💌 “${esc(i.note)}”</small>`:''}<div class="qty"><button data-dec aria-label="Giảm">−</button><span>${i.qty}</span><button data-inc aria-label="Tăng">+</button></div></div><div class="ci-right"><b>${money(priceOf(p,i.size,w)*i.qty)}</b><button data-rm>Xóa</button></div></li>`;
   }).join(''):`<li class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><p>Giỏ hàng đang trống.<br>Hãy chọn một cuốn sách hay nhé.</p></li>`;
 }
 function fly(from){
@@ -1773,6 +1773,18 @@ let users=[], currentUser=null, orders=[];
 try{users=JSON.parse(localStorage.getItem('sv_users')||'[]')}catch(e){}
 try{currentUser=JSON.parse(localStorage.getItem('sv_user')||'null')}catch(e){}
 try{orders=JSON.parse(localStorage.getItem('sv_orders')||'[]')}catch(e){}
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function hashPass(email,pass){
+  try{
+    if(!(window.crypto&&crypto.subtle)) return pass;
+    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sv1|'+email+'|'+pass));
+    return 'h1:'+[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }catch(e){return pass}
+}
+const publicUser=u=>({name:u.name,email:u.email,phone:u.phone||'',address:u.address||''});
+/* dọn dữ liệu cũ: bỏ mật khẩu khỏi phiên đăng nhập, gộp tài khoản trùng email (giữ bản đầu tiên) */
+if(currentUser) currentUser=publicUser(currentUser);
+users=users.filter((u,i)=>u&&u.email&&users.findIndex(x=>x&&x.email===u.email)===i);
 
 function seedSampleOrdersIfEmpty(email){
   if(orders.some(o=>o.email===email)) return;
@@ -1790,7 +1802,7 @@ function seedSampleOrdersIfEmpty(email){
 
 function saveAuth(){
   localStorage.setItem('sv_users',JSON.stringify(users));
-  localStorage.setItem('sv_user',JSON.stringify(currentUser));
+  localStorage.setItem('sv_user',JSON.stringify(currentUser?publicUser(currentUser):null));
   updateHeaderUser();
 }
 
@@ -1820,7 +1832,7 @@ function renderAccountView(){
   $('#dashName').textContent=`Xin chào, ${currentUser.name}`;
   $('#dashMeta').textContent=`${currentUser.email} · ${currentUser.phone||'Chưa cập nhật SĐT'} · ${currentUser.address||'Chưa có địa chỉ mặc định'}`;
 
-  const myOrders=orders.filter(o=>!o.email||o.email===currentUser.email);
+  const myOrders=orders.filter(o=>o.email&&o.email===currentUser.email);
   const spent=myOrders.reduce((s,o)=>s+o.total,0);
   $('#statOrders').textContent=myOrders.length;
   $('#statSpent').textContent=money(spent);
@@ -1829,8 +1841,8 @@ function renderAccountView(){
   $('#ordersList').innerHTML=myOrders.length?myOrders.map(o=>`
     <article class="order-card">
       <div class="order-top">
-        <div><span class="order-code">${o.code}</span><span class="order-date">${o.createdAt}</span></div>
-        <span class="order-status-badge">✦ ${o.status}</span>
+        <div><span class="order-code">${esc(o.code)}</span><span class="order-date">${esc(o.createdAt)}</span></div>
+        <span class="order-status-badge">✦ ${esc(o.status)}</span>
       </div>
       <div class="order-steps">
         ${stepLabels.map((st,idx)=>`<div class="o-step ${idx<(o.step||2)?'done':''}"><i>${idx<(o.step||2)?'✓':idx+1}</i><span>${st}</span></div>`).join('')}
@@ -1846,12 +1858,12 @@ function renderAccountView(){
       </div>
       <div class="order-foot">
         <div class="order-meta">
-          <div>📍 <b>Người nhận:</b> ${o.recipient} (${o.phone}) — ${o.address}</div>
-          ${o.note?`<div>💌 <b>Lời chúc:</b> “${o.note}”</div>`:''}
+          <div>📍 <b>Người nhận:</b> ${esc(o.recipient)} (${esc(o.phone)}) — ${esc(o.address)}</div>
+          ${o.note?`<div>💌 <b>Lời chúc:</b> “${esc(o.note)}”</div>`:''}
         </div>
         <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
           <div class="order-total">Tổng cộng:<b>${money(o.total)}</b></div>
-          <button type="button" class="btn btn-line" data-reorder="${o.code}" style="padding:.75rem 1.4rem"><span>Đặt lại đơn này</span></button>
+          <button type="button" class="btn btn-line" data-reorder="${esc(o.code)}" style="padding:.75rem 1.4rem"><span>Đặt lại đơn này</span></button>
         </div>
       </div>
     </article>
@@ -1876,36 +1888,38 @@ $('#demoLoginBtn').addEventListener('click',()=>{
   toast('Đã đăng nhập tài khoản mẫu với 2 đơn hàng mẫu.');
 });
 
-$('#loginForm').addEventListener('submit',e=>{
+$('#loginForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const email=$('#liEmail').value.trim().toLowerCase(), pass=$('#liPass').value;
-  let u=users.find(x=>x.email===email&&x.pass===pass);
-  if(!u){
-    u={name:email.split('@')[0],email,phone:'',address:'',pass};
-    users.push(u);
-  }
-  currentUser=u;
+  const u=users.find(x=>x.email===email);
+  const h=await hashPass(email,pass);
+  const stored=u?String(u.pass||''):'';
+  const ok=u&&(stored===h||(!stored.startsWith('h1:')&&stored===pass));
+  if(!ok){toast('Email hoặc mật khẩu không đúng.','error','Đăng nhập thất bại');return}
+  if(stored!==h){u.pass=h} /* nâng cấp mật khẩu cũ (chữ thường) sang dạng băm */
+  currentUser=publicUser(u);
   seedSampleOrdersIfEmpty(u.email);
   saveAuth();
   renderAccountView();
+  e.target.reset();
   toast(`Chào mừng trở lại, ${u.name}!`,'success','Đăng nhập thành công');
 });
 
-$('#registerForm').addEventListener('submit',e=>{
+$('#registerForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const u={
-    name:$('#rgName').value.trim(),
-    phone:$('#rgPhone').value.trim(),
-    email:$('#rgEmail').value.trim().toLowerCase(),
-    address:$('#rgAddr').value.trim(),
-    pass:$('#rgPass').value
-  };
-  users=users.filter(x=>x.email!==u.email);
+  const name=$('#rgName').value.trim(), phone=$('#rgPhone').value.trim(),
+        email=$('#rgEmail').value.trim().toLowerCase(), address=$('#rgAddr').value.trim(), pass=$('#rgPass').value;
+  const digits=phone.replace(/\D/g,'');
+  if(!name){toast('Vui lòng nhập họ và tên.','error','Đăng ký thất bại');return}
+  if(digits.length<9||digits.length>11){toast('Số điện thoại chưa hợp lệ.','error','Đăng ký thất bại');return}
+  if(pass.length<6){toast('Mật khẩu cần ít nhất 6 ký tự.','error','Đăng ký thất bại');return}
+  if(users.some(x=>x.email===email)){toast('Email này đã được đăng ký. Hãy đăng nhập.','error','Đăng ký thất bại');return}
+  const u={name,phone,email,address,pass:await hashPass(email,pass)};
   users.push(u);
-  currentUser=u;
+  currentUser=publicUser(u);
   saveAuth();
   renderAccountView();
-  
+  e.target.reset();
   toast(`Tạo tài khoản thành công! Chào mừng ${u.name}.`,'success','Tạo tài khoản thành công');
 });
 
@@ -2001,18 +2015,16 @@ $('#coForm').addEventListener('submit',e=>{
     total,
     items:cart.map(i=>({...i}))
   };
-  orders.unshift(newOrder);
-  localStorage.setItem('sv_orders',JSON.stringify(orders));
-
-  // If guest placed order, auto-create session so they can see order history immediately
-  if(!currentUser){
-    currentUser={name:newOrder.recipient,email:'khach@example.com',phone:newOrder.phone,address:newOrder.address};
-    newOrder.email=currentUser.email;
+  /* Chỉ lưu đơn vào lịch sử khi đã đăng nhập; khách vãng lai không bị gán tài khoản chung */
+  const isMember=!!currentUser;
+  if(isMember){
+    orders.unshift(newOrder);
     localStorage.setItem('sv_orders',JSON.stringify(orders));
-    saveAuth();
   }
 
   $('#coCode').textContent=code;
+  $('#coMsgTail').textContent=isMember?'đã được lưu vào Lịch sử đơn hàng của bạn.':'đã được ghi nhận. Hãy đăng nhập hoặc đăng ký để lưu lịch sử đơn hàng cho lần sau.';
+  $('#coViewOrders span').textContent=isMember?'Xem lịch sử đơn hàng':'Đăng nhập / Đăng ký';
   cart=[];save();renderCart();
   $('#coForm').classList.add('hidden');$('#coDone').classList.remove('hidden');
   
