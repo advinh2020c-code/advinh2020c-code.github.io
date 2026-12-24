@@ -2041,11 +2041,44 @@ $('#coForm').addEventListener('submit',e=>{
   $('#coCode').textContent=code;
   $('#coMsgTail').textContent=isMember?'đã được lưu vào Lịch sử đơn hàng của bạn.':'đã được ghi nhận. Hãy đăng nhập hoặc đăng ký để lưu lịch sử đơn hàng cho lần sau.';
   $('#coViewOrders span').textContent=isMember?'Xem lịch sử đơn hàng':'Đăng nhập / Đăng ký';
+  guiEmailDonHang(newOrder);
   cart=[];save();renderCart();
   $('#coForm').classList.add('hidden');$('#coDone').classList.remove('hidden');
   
   e.target.reset();
 });
+function guiEmailDonHang(don){
+  const items=don.items.map(i=>{
+    const p=byId(i.id), w=i.wrap||'none';
+    return {
+      ten:p.name,
+      anh:REAL_IMAGES['sach'+p.id][0],
+      loai:SIZES[i.size].label+' · '+WRAPS[w].label,
+      sl:i.qty,
+      tien:money(priceOf(p,i.size,w)*i.qty)
+    };
+  });
+  const tienHang=don.items.reduce((s,i)=>s+priceOf(byId(i.id),i.size,i.wrap||'none')*i.qty,0);
+
+  fetch(GAS_URL,{
+    method:'POST',
+    body:new URLSearchParams({
+      type:'order',
+      code:don.code,
+      name:don.recipient,
+      phone:don.phone,
+      address:don.address,
+      note:don.note,
+      items:JSON.stringify(items),
+      ship:money(don.total-tienHang),
+      total:money(don.total)
+    })
+  })
+  .then(res=>res.json())
+  .then(data=>{if(!data.success) throw new Error('Gửi lỗi')})
+  .catch(()=>toast('Chưa gửi được email đơn hàng.','error','Gửi thất bại'));
+}
+
 $('#coViewOrders').onclick=()=>{closeAll();location.hash='account'};
 $('#coBack').onclick=()=>{closeAll();location.hash='shop'};
 
