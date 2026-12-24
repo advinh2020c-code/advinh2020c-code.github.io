@@ -1832,6 +1832,8 @@ function renderAccountView(){
   $('#dashName').textContent=`Xin chào, ${currentUser.name}`;
   $('#dashMeta').textContent=`${currentUser.email} · ${currentUser.phone||'Chưa cập nhật SĐT'} · ${currentUser.address||'Chưa có địa chỉ mặc định'}`;
 
+  $('#adInput').value=currentUser.address||'';
+
   const myOrders=orders.filter(o=>o.email&&o.email===currentUser.email);
   const spent=myOrders.reduce((s,o)=>s+o.total,0);
   $('#statOrders').textContent=myOrders.length;
@@ -1898,7 +1900,6 @@ $('#loginForm').addEventListener('submit',async e=>{
   if(!ok){toast('Email hoặc mật khẩu không đúng.','error','Đăng nhập thất bại');return}
   if(stored!==h){u.pass=h} /* nâng cấp mật khẩu cũ (chữ thường) sang dạng băm */
   currentUser=publicUser(u);
-  seedSampleOrdersIfEmpty(u.email);
   saveAuth();
   renderAccountView();
   e.target.reset();
@@ -1908,19 +1909,34 @@ $('#loginForm').addEventListener('submit',async e=>{
 $('#registerForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const name=$('#rgName').value.trim(), phone=$('#rgPhone').value.trim(),
-        email=$('#rgEmail').value.trim().toLowerCase(), address=$('#rgAddr').value.trim(), pass=$('#rgPass').value;
+        email=$('#rgEmail').value.trim().toLowerCase(), pass=$('#rgPass').value, pass2=$('#rgPass2').value;
   const digits=phone.replace(/\D/g,'');
   if(!name){toast('Vui lòng nhập họ và tên.','error','Đăng ký thất bại');return}
   if(digits.length<9||digits.length>11){toast('Số điện thoại chưa hợp lệ.','error','Đăng ký thất bại');return}
   if(pass.length<6){toast('Mật khẩu cần ít nhất 6 ký tự.','error','Đăng ký thất bại');return}
+  if(pass!==pass2){toast('Mật khẩu xác nhận không khớp.','error','Đăng ký thất bại');return}
   if(users.some(x=>x.email===email)){toast('Email này đã được đăng ký. Hãy đăng nhập.','error','Đăng ký thất bại');return}
-  const u={name,phone,email,address,pass:await hashPass(email,pass)};
+  const u={name,phone,email,address:'',pass:await hashPass(email,pass)};
   users.push(u);
-  currentUser=publicUser(u);
+  saveAuth();
+  e.target.reset();
+  $('.auth-tab[data-tab="login"]').click();
+  $('#liEmail').value=u.email;
+  $('#liPass').focus();
+  toast(`Tạo tài khoản thành công! Chào mừng ${u.name}.`,'success','Tạo tài khoản thành công');
+});
+
+// Lưu địa chỉ nhận sách
+$('#addrForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const address=$('#adInput').value.trim();
+  if(!address){toast('Vui lòng nhập địa chỉ.','error','Lưu thất bại');return}
+  currentUser.address=address;
+  const u=users.find(x=>x.email===currentUser.email);
+  if(u) u.address=address;
   saveAuth();
   renderAccountView();
-  e.target.reset();
-  toast(`Tạo tài khoản thành công! Chào mừng ${u.name}.`,'success','Tạo tài khoản thành công');
+  toast('Đã lưu địa chỉ nhận sách.','success','Lưu thành công');
 });
 
 $('#logoutBtn').addEventListener('click',()=>{
