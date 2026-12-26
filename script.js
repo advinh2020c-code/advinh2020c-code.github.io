@@ -1351,13 +1351,13 @@ const PRODUCTS=[
 ];
 const CATS={classic:'Kinh điển',kids:'Thiếu nhi',modern:'Hiện đại'};
 const SIZES={M:{label:'Bìa mềm',extra:0},C:{label:'Bìa cứng',extra:50000}};
-const WRAPS={none:{label:'Không gói quà',extra:0},gift:{label:'Gói quà',extra:20000}};
+const WRAPS={none:{label:'Không gói quà',extra:0},gift:{label:'Giấy đỏ Tết',extra:20000}};
 const priceOf=(p,s='M',w='none')=>p.price+SIZES[s].extra+WRAPS[w].extra;
 const byId=id=>PRODUCTS.find(p=>p.id==id)||PRODUCTS[0];
 
 function cardHTML(p,i,rv){
   return `<article class="card ${rv?'rv':''}" style="--i:${i};${rv?`--d:${i*.1}s`:''}" data-id="${p.id}">
-    <div class="card-art" data-tilt data-goto="#product-${p.id}">${art(p)}${p.tag?`<span class="tag">${p.tag}</span>`:''}
+    <div class="card-art" data-goto="#product-${p.id}">${art(p)}${p.tag?`<span class="tag">${p.tag}</span>`:''}
       <div class="card-actions-float">
         <button type="button" class="qv" data-qv="${p.id}">Xem nhanh</button>
         <a href="#product-${p.id}" class="qv">Chi tiết</a>
@@ -1371,7 +1371,7 @@ function cardHTML(p,i,rv){
 /* =========================================================
    KHỞI TẠO NỘI DUNG
 ========================================================= */
-const logo=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='12' fill='#2f4a3a'/><path d='M24 15C20 11 13 11 9 13v21c4-2 11-2 15 2 4-4 11-4 15-2V13c-4-2-11-2-15 2z' fill='#fff'/><path d='M24 15v21' stroke='#2f4a3a' stroke-width='2'/><path d='M30 12v13l3-3 3 3V12z' fill='#e0c391'/></svg>`;
+const logo=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='12' fill='#6b4a2b'/><path d='M24 15C20 11 13 11 9 13v21c4-2 11-2 15 2 4-4 11-4 15-2V13c-4-2-11-2-15 2z' fill='#fff'/><path d='M24 15v21' stroke='#6b4a2b' stroke-width='2'/><path d='M30 12v13l3-3 3 3V12z' fill='#e0c391'/></svg>`;
 $('.l-flower').innerHTML=logo;
 $('.logo-mark').innerHTML=logo;
 $('#heroArch .float').innerHTML=anh('banner','Dế Mèn phiêu lưu ký');
@@ -2157,10 +2157,8 @@ $('#burger').onclick=()=>{const m=$('#mobileMenu');m.classList.toggle('open');m.
    HIỆU ỨNG TƯƠNG TÁC: cursor, magnetic, tilt, ripple, parallax
 ========================================================= */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
-  document.body.classList.add('has-cursor');
   const ring=$('.cursor'), dot=$('.cursor-dot'); let mx=-100,my=-100,rx=-100,ry=-100;
   addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px)`});
-  (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)})();
   document.addEventListener('mouseover',e=>ring.classList.toggle('hover',!!e.target.closest('a,button,input,select,textarea,.card-art,.pill,.pd-stage')));
 
   document.addEventListener('mousemove',e=>{
@@ -2220,8 +2218,7 @@ addEventListener('resize',()=>{updateNav();if(currentView==='shop')updatePills()
 ========================================================= */
 (async function init(){
   const start=performance.now();
-  if(document.readyState!=='complete') await new Promise(r=>addEventListener('load',r,{once:true}));
-  await sleep(Math.max(0,1500-(performance.now()-start)));
+  await sleep(Math.max(0,500-(performance.now()-start)));
   const r=parseHash(location.hash);
   const v=showView(r.key,false);
   $('.loader').classList.add('hide');

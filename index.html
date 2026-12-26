@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sách Việt — Sách nổi tiếng Việt Nam</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%232f4a3a'/%3E%3Cpath d='M24 15C20 11 13 11 9 13v21c4-2 11-2 15 2 4-4 11-4 15-2V13c-4-2-11-2-15 2z' fill='%23fff'/%3E%3Cpath d='M24 15v21' stroke='%232f4a3a' stroke-width='2'/%3E%3Cpath d='M30 12v13l3-3 3 3V12z' fill='%23e0c391'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%236b4a2b'/%3E%3Cpath d='M24 15C20 11 13 11 9 13v21c4-2 11-2 15 2 4-4 11-4 15-2V13c-4-2-11-2-15 2z' fill='%23fff'/%3E%3Cpath d='M24 15v21' stroke='%236b4a2b' stroke-width='2'/%3E%3Cpath d='M30 12v13l3-3 3 3V12z' fill='%23e0c391'/%3E%3C/svg%3E">
 <meta name="description" content="Sách Việt – tiệm sách giới thiệu những tác phẩm nổi tiếng của văn học Việt Nam.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +28,7 @@
 
 <!-- Header -->
 <header class="header" id="header">
-  <a href="#home" class="logo magnetic"><span class="logo-mark"></span>Sách Việt</a>
+  <a href="#home" class="logo"><span class="logo-mark"></span>Sách Việt</a>
   <nav class="nav" id="nav">
     <span class="ind"></span>
     <a href="#home" data-view="home">Trang chủ</a>
@@ -37,9 +37,6 @@
     <a href="#contact" data-view="contact">Liên hệ</a>
   </nav>
   <div class="actions">
-    <button class="icon-btn snow-btn magnetic" id="snowBtn" type="button" aria-pressed="true" aria-label="Tắt tuyết rơi" title="Tắt tuyết rơi">
-      <svg viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5M9.6 4.4L12 6.6l2.4-2.2M9.6 19.6L12 17.4l2.4 2.2M4.6 11.1l3.2-.6-.9-3.1M19.4 12.9l-3.2.6.9 3.1M4.6 12.9l3.2.6-.9 3.1M19.4 11.1l-3.2-.6.9-3.1"/><path class="off" d="M3.5 3.5l17 17" style="stroke-width:1.8"/></svg>
-    </button>
     <button class="icon-btn magnetic" id="langBtn" type="button" aria-label="English / Tiếng Việt" style="font-size:.75rem;font-weight:600"></button>
     <button class="icon-btn theme-btn magnetic" id="themeBtn" aria-label="Đổi giao diện Sáng / Tối" title="Chế độ Dark Luxury">
       <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -81,8 +78,8 @@
       </h1>
       <p class="lead rv" style="--d:.7s">Từ Truyện Kiều đến Mắt biếc: những tác phẩm được nhiều thế hệ bạn đọc Việt Nam yêu mến, gom lại trong một tủ sách.</p>
       <div class="hero-cta rv" style="--d:.85s">
-        <a href="#shop" class="btn btn-primary magnetic"><span>Khám phá tủ sách</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6l6 6-6 6"/></svg></a>
-        <a href="#product-1" class="btn btn-line magnetic"><span>Xem Dế Mèn phiêu lưu ký</span></a>
+        <a href="#shop" class="btn btn-primary magnetic"><span>Chọn sách ngay</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6l6 6-6 6"/></svg></a>
+        <a href="#story" class="btn btn-line magnetic"><span>Hành trình văn học</span></a>
       </div>
       <div class="hero-stats rv" style="--d:1s">
         <div class="stat"><b data-count="250" data-suffix="">0</b><span>Tác phẩm tiêu biểu</span></div>
@@ -93,8 +90,8 @@
       <div class="ring"></div>
       <div data-depth style="--dp:-24"><a href="#product-1" class="arch" id="heroArch" style="display:block"><div class="float"></div></a></div>
       <div class="orbit" data-depth style="--dp:36">
-        <svg class="t" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#circ">Đọc sách mỗi ngày • Sách Việt Nam • </textPath></text></svg>
-        <svg class="star" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
+        <svg class="t" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-73,0 a73,73 0 1,1 146,0 a73,73 0 1,1 -146,0"/></defs><text><textPath href="#circ" textLength="452" lengthAdjust="spacing">Đọc sách mỗi ngày • Sách Việt Nam • </textPath></text></svg>
+        <svg class="star" viewBox="-22 -22 44 44"><circle cy="-11" r="9" transform="rotate(0)"/><circle cy="-11" r="9" transform="rotate(72)"/><circle cy="-11" r="9" transform="rotate(144)"/><circle cy="-11" r="9" transform="rotate(216)"/><circle cy="-11" r="9" transform="rotate(288)"/><circle class="eye" r="5.5"/></svg>
       </div>
       <div class="glass" data-depth style="--dp:50"><i>📖</i><div><b>Sách hay chọn lọc</b><small>Bấm vào bìa để xem chi tiết</small></div></div>
     </div>
@@ -125,8 +122,8 @@
   <section class="banner">
     <div class="wrap">
       <span class="eyebrow rv">Góc đọc sách</span>
-      <blockquote class="rv" style="--d:.1s">Mỗi cuốn sách hay là một <em style="color:#e0c391">chuyến đi không cần hành lý.</em></blockquote>
-      <a href="#contact" class="btn btn-light rv magnetic" style="--d:.2s"><span>Hỏi mua sách theo yêu cầu</span></a>
+      <blockquote class="rv" style="--d:.1s">Tết này, <em style="color:#e0c391">lì xì nhau một cuốn sách.</em></blockquote>
+      <a href="#contact" class="btn btn-light rv magnetic" style="--d:.2s"><span>Hỏi mua sách tặng Tết</span></a>
     </div>
   </section>
 
@@ -137,8 +134,14 @@
         <div class="slide on"><div class="stars">✦</div><p>Truyện Kiều được viết bằng thể thơ lục bát, gồm 3.254 câu.</p><cite>Nguyễn Du</cite></div>
         <div class="slide"><div class="stars">✦</div><p>Dế Mèn phiêu lưu ký đã được dịch ra nhiều thứ tiếng trên thế giới.</p><cite>Tô Hoài</cite></div>
         <div class="slide"><div class="stars">✦</div><p>Mắt biếc và Tôi thấy hoa vàng trên cỏ xanh đều đã được chuyển thể thành phim.</p><cite>Nguyễn Nhật Ánh</cite></div>
+        <div class="slide"><div class="stars">✦</div><p>Truyện Kiều còn có tên là Đoạn trường tân thanh.</p><cite>Nguyễn Du</cite></div>
+        <div class="slide"><div class="stars">✦</div><p>Số đỏ ra mắt lần đầu trên Hà Nội báo từ năm 1936.</p><cite>Vũ Trọng Phụng</cite></div>
+        <div class="slide"><div class="stars">✦</div><p>Truyện Chí Phèo ban đầu có tên là Cái lò gạch cũ.</p><cite>Nam Cao</cite></div>
+        <div class="slide"><div class="stars">✦</div><p>Đất rừng phương Nam đã được dựng thành phim truyền hình và phim điện ảnh.</p><cite>Đoàn Giỏi</cite></div>
+        <div class="slide"><div class="stars">✦</div><p>Nỗi buồn chiến tranh từng được in với tên Thân phận của tình yêu.</p><cite>Bảo Ninh</cite></div>
+        <div class="slide"><div class="stars">✦</div><p>Nhật ký Đặng Thùy Trâm được một cựu binh Mỹ gìn giữ khoảng 35 năm.</p><cite>Đặng Thùy Trâm</cite></div>
       </div>
-      <div class="dots" id="dots"><button class="on" aria-label="1"></button><button aria-label="2"></button><button aria-label="3"></button></div>
+      <div class="dots" id="dots"><button class="on" aria-label="1"></button><button aria-label="2"></button><button aria-label="3"></button><button aria-label="4"></button><button aria-label="5"></button><button aria-label="6"></button><button aria-label="7"></button><button aria-label="8"></button><button aria-label="9"></button></div>
     </div>
   </section>
 
@@ -244,7 +247,7 @@
           <div class="pd-label"><span>2. Gói quà</span><b id="pdWrapLabel">Không gói quà</b></div>
           <div class="pd-wraps" id="pdWraps">
             <button type="button" class="pd-wrap-btn on" data-wrap="none"><i style="background:#fff"></i>Không gói</button>
-            <button type="button" class="pd-wrap-btn" data-wrap="gift"><i style="background:#a8552f"></i>Gói quà (+20k)</button>
+            <button type="button" class="pd-wrap-btn" data-wrap="gift"><i style="background:#c0261f"></i>Giấy đỏ Tết (+20k)</button>
           </div>
         </div>
 
@@ -542,7 +545,7 @@
 </button>
 
 <script src="script.js"></script>
+<script src="decor.js"></script>
 <script src="i18n.js"></script>
-<script src="snow.js"></script>
 </body>
 </html>
