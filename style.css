@@ -725,3 +725,33 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 
 /* chân trang cùng tông nâu gỗ */
 .footer,[data-theme="dark"] .footer{background:#21170f;border-top:1px solid #b8935a}
+
+/* ===== Tối ưu điện thoại ===== */
+@media(max-width:1050px){
+  .hero{grid-template-columns:minmax(0,1fr);overflow:hidden}
+  .hero>*{min-width:0}
+}
+@media(max-width:600px){
+  .sec{padding:3.5rem 0}
+  .pills{width:100%;flex-wrap:nowrap}
+  .pill{flex:1;padding:.75rem .2rem;letter-spacing:0;white-space:nowrap}
+  .sort{width:100%}.sort select{flex:1;min-height:44px}
+  .branch{width:120px!important;height:auto!important;opacity:.45;pointer-events:none}
+  .petals i:nth-child(n+6){display:none}
+  .hero-cta{display:grid;gap:.7rem}.hero-cta .btn{justify-content:center}
+  .dots{flex-wrap:wrap}.dots button{position:relative}.dots button::after{content:'';position:absolute;inset:-12px -5px}
+}
+/* Cỡ chữ ô nhập >= 16px để iPhone không tự phóng to khi chạm */
+@media(pointer:coarse){
+  input,textarea,select,.field input,.field textarea,.sort select,.searchbar input,.pd-card-box input{font-size:16px!important}
+}
+@media(max-width:380px){
+  .header{padding-left:.7rem!important;padding-right:.7rem!important}
+  .logo{font-size:.9rem;letter-spacing:.04em}
+}
+@media(max-width:1050px){html,body,main,.view{overflow-x:clip}}
+@media(max-width:600px){.slides{grid-template-columns:minmax(0,1fr)}.slide{min-width:0;max-width:100%}.slide p{overflow-wrap:break-word}}
+@media(max-width:350px){.logo{font-size:.78rem;letter-spacing:0;gap:.25rem}.actions{gap:.15rem}.actions>*,.actions .user-pill{width:34px;height:34px}}
+.info-card{min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){.contact-grid{grid-template-columns:minmax(0,1fr)}.contact-grid>*{min-width:0}}
+@media(max-width:600px){.branch.dao{display:none}}
