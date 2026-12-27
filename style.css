@@ -780,3 +780,6 @@ body:has(#mobileMenu.open) .header .logo{color:#f6f4ec}
 @media(hover:none){*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 @media(max-width:600px){.grid .card{display:flex;flex-direction:column}.grid .card-info{flex-direction:column;align-items:flex-start;gap:.3rem;flex:1}.grid .card .btn{width:100%;justify-content:center;padding:.7rem .3rem;letter-spacing:.06em}}
 @media(min-width:1051px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.hero h1{font-size:clamp(3rem,min(5vw,9vh),5.5rem)}}
+/* Sửa giật: nhấc bìa theo cả thẻ (thẻ đứng yên nên chuột không bị tuột) */
+.card .card-art:hover{transform:none}
+@media(hover:hover){.card:hover .card-art{transform:translateY(-12px)}}
