@@ -1529,12 +1529,12 @@ pdStage.addEventListener('click',e=>{
   pdState.zoomed=!pdState.zoomed;
   pdStage.classList.toggle('zoomed',pdState.zoomed);
   setZoomPos(e.clientX,e.clientY);
-  $('#pdZoomText').textContent=pdState.zoomed?'Đang khóa Zoom 2.6× (Bấm để thu nhỏ)':'Rê chuột hoặc bấm để Zoom 2.6×';
+  $('#pdZoomText').textContent=pdState.zoomed?(matchMedia('(hover:none)').matches?'Chạm để thu nhỏ':'Đang khóa Zoom 2.6× (Bấm để thu nhỏ)'):(matchMedia('(hover:none)').matches?'Chạm để phóng to':'Rê chuột hoặc bấm để Zoom 2.6×');
 });
 $('#pdZoomToggle').addEventListener('click',()=>{
   pdState.zoomed=!pdState.zoomed;
   pdStage.classList.toggle('zoomed',pdState.zoomed);
-  $('#pdZoomText').textContent=pdState.zoomed?'Đang khóa Zoom 2.6× (Bấm để thu nhỏ)':'Rê chuột hoặc bấm để Zoom 2.6×';
+  $('#pdZoomText').textContent=pdState.zoomed?(matchMedia('(hover:none)').matches?'Chạm để thu nhỏ':'Đang khóa Zoom 2.6× (Bấm để thu nhỏ)'):(matchMedia('(hover:none)').matches?'Chạm để phóng to':'Rê chuột hoặc bấm để Zoom 2.6×');
 });
 
 /* =========================================================
@@ -2218,10 +2218,13 @@ addEventListener('resize',()=>{updateNav();if(currentView==='shop')updatePills()
 ========================================================= */
 (async function init(){
   const start=performance.now();
-  await sleep(Math.max(0,500-(performance.now()-start)));
+  await sleep(Math.max(0,150-(performance.now()-start)));
   const r=parseHash(location.hash);
   const v=showView(r.key,false);
   $('.loader').classList.add('hide');
   setTimeout(()=>v.classList.add('active'),500);
   onScroll();
 })();
+
+// Máy cảm ứng không có chuột
+if(matchMedia('(hover:none)').matches)document.getElementById('pdZoomText').textContent='Chạm để phóng to';

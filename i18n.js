@@ -28,7 +28,7 @@ const EN={
 'Bản tin Sách Việt':'Sách Việt newsletter','Nhận cảm hứng':'Get inspired','đọc sách mỗi tuần':'to read every week','Đăng ký để nhận gợi ý sách hay.':'Subscribe for book suggestions.','Đăng ký':'Subscribe',
 'Sách cho':'Books for','mọi lứa tuổi':'all ages','Bấm vào từng cuốn để xem chi tiết, phóng to bìa sách và chọn loại bìa.':'Click a book to see details, zoom the cover and choose a binding.',
 'Tất cả':'All','Kinh điển':'Classics','Thiếu nhi':'Children','Hiện đại':'Modern','Sắp xếp':'Sort','Nổi bật':'Featured','Giá tăng dần':'Price: low to high','Giá giảm dần':'Price: high to low',
-'Bìa trước':'Front cover','Trang trong':'Inside page','Rê chuột hoặc bấm để Zoom 2.6×':'Hover or click to zoom 2.6×','Đang khóa Zoom 2.6× (Bấm để thu nhỏ)':'Zoom 2.6× locked (click to zoom out)',
+'Bìa trước':'Front cover','Trang trong':'Inside page','Chạm để phóng to':'Tap to zoom','Chạm để thu nhỏ':'Tap to zoom out','Rê chuột hoặc bấm để Zoom 2.6×':'Hover or click to zoom 2.6×','Đang khóa Zoom 2.6× (Bấm để thu nhỏ)':'Zoom 2.6× locked (click to zoom out)',
 '✦ Còn hàng':'✦ In stock','1. Chọn loại bìa':'1. Choose binding','Bìa mềm':'Paperback','Bìa cứng':'Hardcover','Giá gốc':'Base price','2. Gói quà':'2. Gift wrap','Không gói quà':'No gift wrap','Không gói':'No wrap','Gói quà':'Gift wrap','Gói quà (+20k)':'Gift wrap (+20k)',
 '3. Lời nhắn tặng sách':'3. Gift message','Miễn phí':'Free','“Chúc bạn đọc sách thật vui”':'“Happy reading”','Thêm vào giỏ hàng':'Add to cart','Mua ngay':'Buy now',
 'Thông tin sách':'Book information','Cách giữ sách bền đẹp':'Book care','Để sách nơi khô ráo, tránh nắng trực tiếp và dùng thẻ đánh dấu thay vì gấp mép trang.':'Keep books dry, away from direct sun, and use a bookmark instead of folding pages.',

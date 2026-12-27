@@ -755,3 +755,28 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .info-card{min-width:0;overflow-wrap:anywhere}
 @media(max-width:600px){.contact-grid{grid-template-columns:minmax(0,1fr)}.contact-grid>*{min-width:0}}
 @media(max-width:600px){.branch.dao{display:none}}
+/* Menu mở: chữ logo phải sáng trên nền tối */
+body:has(#mobileMenu.open) .header .logo{color:#f6f4ec}
+@media(max-width:600px){
+  .mobile-menu a{font-size:2.1rem}
+  .panel{max-height:92dvh}
+  .pd-card-box input::placeholder{font-size:13px}
+}
+@media(max-width:600px){.checkout .sum{flex-direction:column;align-items:flex-start;gap:.3rem}.checkout .sum b{font-size:1.1rem!important}.mobile-menu a{font-size:1.85rem}}
+/* Avatar tài khoản luôn tròn */
+@media(max-width:600px){
+  .actions .user-pill{padding:0;gap:0;justify-content:center}
+  .actions .user-avatar{flex:none;width:28px;height:28px;aspect-ratio:1;border-radius:50%}
+}
+
+/* ===== Gọn và nhẹ hơn trên điện thoại ===== */
+@media(max-width:600px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1.2rem .75rem!important}
+  .grid .card{min-width:0}
+  .grid .card h3{font-size:.95rem;line-height:1.3}
+  .grid .card .price{font-size:.9rem}
+}
+/* Làm mờ nền tốn GPU, tắt trên máy cảm ứng */
+@media(hover:none){*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+@media(max-width:600px){.grid .card{display:flex;flex-direction:column}.grid .card-info{flex-direction:column;align-items:flex-start;gap:.3rem;flex:1}.grid .card .btn{width:100%;justify-content:center;padding:.7rem .3rem;letter-spacing:.06em}}
+@media(min-width:1051px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.hero h1{font-size:clamp(3rem,min(5vw,9vh),5.5rem)}}
