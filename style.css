@@ -783,3 +783,8 @@ body:has(#mobileMenu.open) .header .logo{color:#f6f4ec}
 /* Sửa giật: nhấc bìa theo cả thẻ (thẻ đứng yên nên chuột không bị tuột) */
 .card .card-art:hover{transform:none}
 @media(hover:hover){.card:hover .card-art{transform:translateY(-12px)}}
+/* Điện thoại: ẩn nút nổi trên bìa (chạm vào bìa là mở trang chi tiết) */
+@media(hover:none),(max-width:600px){
+  .card .card-actions-float{display:none}
+  .card .card-art:hover{box-shadow:none}
+}
