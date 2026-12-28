@@ -820,3 +820,7 @@ body:has(#header.hide) .toast.success,body:has(#header.hide) .toast.error{top:1r
 /* Có bìa sách: ảnh thay cho vòng tròn, dấu ✓ nằm ở góc */
 .toast.success .t-ico.has-cover{width:54px;height:78px;border-radius:8px;background:var(--surface-2) center/cover no-repeat}
 .toast.success .t-ico.has-cover svg{position:absolute;right:-8px;bottom:-8px;width:24px;height:24px;padding:4px;border-radius:50%;background:#3f9e6c}
+
+/* Khung bản tin cách đều trên dưới */
+.wrap>.news{margin-block:6rem}
+@media(max-width:600px){.wrap>.news{margin-block:3rem}}
