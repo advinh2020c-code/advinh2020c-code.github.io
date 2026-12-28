@@ -788,3 +788,6 @@ body:has(#mobileMenu.open) .header .logo{color:#f6f4ec}
   .card .card-actions-float{display:none}
   .card .card-art:hover{box-shadow:none}
 }
+
+/* Tắt khung xanh khi chạm trên điện thoại */
+html{-webkit-tap-highlight-color:transparent}
