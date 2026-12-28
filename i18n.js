@@ -1,5 +1,9 @@
 (function(){
 const EN={
+'Xóa':'Remove',
+'Đang gửi...':'Sending...',
+'Chưa xác nhận được đơn hàng. Giỏ hàng vẫn còn, bạn thử lại nhé.':'We could not confirm your order. Your cart is still here, please try again.',
+'Đơn hàng đã được gửi.':'Your order has been sent.',
 "Truyện Kiều còn có tên là Đoạn trường tân thanh.":"The Tale of Kiều is also titled Đoạn trường tân thanh.",
 "Số đỏ ra mắt lần đầu trên Hà Nội báo từ năm 1936.":"Số đỏ first appeared in the newspaper Hà Nội báo in 1936.",
 "Truyện Chí Phèo ban đầu có tên là Cái lò gạch cũ.":"Chí Phèo was originally titled Cái lò gạch cũ (The Old Brick Kiln).",
@@ -50,12 +54,18 @@ const EN={
 'Cảm ơn bạn đã tin tưởng Sách Việt. Mã đơn':'Thank you for choosing Sách Việt. Order','đã được lưu vào Lịch sử đơn hàng của bạn.':'has been saved to your order history.','Xem lịch sử đơn hàng':'View order history','Tiếp tục mua sắm':'Continue shopping',
 'Đã xác nhận':'Confirmed','Đang đóng gói':'Packing','Đang giao':'Shipping','Hoàn tất':'Done','Đơn mẫu':'Sample order','✦ Đã xác nhận':'✦ Confirmed','✦ Đã giao (đơn mẫu)':'✦ Delivered (sample)','✦ Đang đóng gói (đơn mẫu)':'✦ Packing (sample)',
 'Lời chúc:':'Message:','Tổng cộng:':'Total:','Đặt lại đơn này':'Reorder','Bạn chưa có đơn nào. Hãy khám phá tủ sách nhé.':'No orders yet. Go explore the books.',
-'Đổi giao diện Sáng / Tối':'Switch light / dark mode','Chế độ Dark Luxury':'Dark mode','Giỏ hàng':'Cart','Nhập lời nhắn (VD: Chúc bạn đọc sách vui)...':'Write a message (e.g. Happy reading)...','Giảm':'Decrease','Tăng':'Increase','Đóng':'Close','Lên đầu trang':'Back to top',
+'Đổi giao diện Sáng / Tối':'Switch light / dark mode','Chế độ Dark Luxury':'Dark mode','Giỏ hàng':'Cart','Tiền sách':'Books','Phí giao hàng':'Delivery fee','Miễn phí':'Free','Lời nhắn của bạn':'Your message','Nhập lời nhắn (VD: Chúc bạn đọc sách vui)...':'Write a message (e.g. Happy reading)...','Giảm':'Decrease','Tăng':'Increase','Đóng':'Close','Lên đầu trang':'Back to top',
 'Đã bật chế độ Nocturne Dark Luxury':'Dark mode on','Đã chuyển sang chế độ Ivory Daylight':'Light mode on','Đã đăng nhập tài khoản mẫu với 2 đơn hàng mẫu.':'Logged in to the demo account with 2 sample orders.','Đã đăng xuất khỏi tài khoản':'Logged out','Giỏ hàng đang trống — hãy chọn một cuốn sách nhé':'Your cart is empty — pick a book first','Cảm ơn bạn! Bạn đã đăng ký nhận bản tin.':'Thank you! You are subscribed.','Đã gửi lời nhắn. Cảm ơn bạn!':'Message sent. Thank you!',
 'Tạo mật khẩu mới':'Create a new password','Xác nhận mật khẩu':'Confirm password','Mật khẩu xác nhận không khớp.':'Passwords do not match.','Lưu địa chỉ':'Save address','Vui lòng nhập địa chỉ.':'Please enter an address.','Đã lưu địa chỉ nhận sách.':'Delivery address saved.','Lưu thành công':'Saved','Lưu thất bại':'Could not save',
 'Thành viên':'What members','được gì?':'get','Tạo tài khoản miễn phí để lần sau đặt sách nhanh hơn và xem lại những đơn đã đặt.':'Create a free account to order faster next time and look back at your past orders.','Lưu địa chỉ nhận sách, đổi lúc nào cũng được':'Save your delivery address and change it any time','Xem lịch sử đơn hàng và đặt lại chỉ với 1 chạm':'See your order history and reorder in one tap','Biết mình đã đặt mấy đơn, chi bao nhiêu':'See how many orders you placed and how much you spent',
 'Một kệ sách':'A bookshelf','của riêng bạn':'of your own','Ghé lại lúc nào, những cuốn bạn đã chọn vẫn ở đây.':'Come back any time, the books you chose are still here.','Nhớ địa chỉ, lần sau khỏi gõ lại':'Your address is remembered, no retyping','Lật lại những cuốn đã mua':'Leaf back through the books you bought','Gặp lại cuốn mình thích, đặt lại một chạm':'Meet a favourite again and reorder in one tap','Xem mình đã rước bao nhiêu đơn sách về nhà':'See how many book orders you have brought home'
+,
+'Đặt hàng thất bại':'Order failed',
+'Chưa đăng ký được, bạn thử lại sau nhé.':'Could not subscribe, please try again later.',
+'Gửi không thành công, vui lòng thử lại.':'Sending failed, please try again.',
+'Chưa cấu hình URL Apps Script để gửi email.':'The Apps Script email URL is not set up.'
 };
+PRODUCTS.forEach(p=>{EN[p.desc]=DESC_EN[p.id-1]});
 const PATTERNS=[
 [/^Hiển thị (\d+) cuốn sách(.*)$/,(m,n,r)=>'Showing '+n+' books'+r.replace(/trong "([^"]+)"/,(x,c)=>'in "'+(EN[c]||c)+'"').replace(/cho từ khóa "(.*)"/,(x,k)=>' for "'+k+'"')],
 [/^Tác giả: (.+) · Dòng sách: (.+)$/,(m,a,c)=>'Author: '+a+' · Category: '+(EN[c]||c)],
@@ -82,11 +92,11 @@ function translate(text){
   return text;
 }
 
-function update(obj,name,value,set){
+function update(obj,name,value,set,tr=translate){
   obj.saved=obj.saved||{};
   let s=obj.saved[name];
   if(!s||value!==s.shown) s=obj.saved[name]={vi:value,shown:value};
-  const next=lang==='en'?translate(s.vi):s.vi;
+  const next=lang==='en'?tr(s.vi):s.vi;
   s.shown=next;
   if(next!==value) set(next);
 }
@@ -114,7 +124,21 @@ function applyTo(root){
   applyAttrs(root);
   root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(applyAttrs);
 }
-function apply(){applyTo(document.body)}
+/* Tên tab trình duyệt nằm ngoài body nên phải dịch riêng */
+const EN_TITLES={
+  'Sách Việt — Sách nổi tiếng Việt Nam':'Sách Việt — Famous Vietnamese Books',
+  'Tủ sách — Sách Việt':'Books — Sách Việt',
+  'Giới thiệu — Sách Việt':'About — Sách Việt',
+  'Liên hệ — Sách Việt':'Contact — Sách Việt',
+  'Chi tiết sách — Sách Việt':'Book details — Sách Việt',
+  'Tài khoản — Sách Việt':'Account — Sách Việt'
+};
+const titleState={};
+function applyTitle(){
+  update(titleState,'title',document.title,v=>document.title=v,t=>EN_TITLES[t]||t);
+}
+new MutationObserver(applyTitle).observe(document.querySelector('title'),{childList:true});
+function apply(){applyTo(document.body);applyTitle()}
 
 const btn=document.getElementById('langBtn');
 function showLang(){

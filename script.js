@@ -1625,7 +1625,7 @@ document.addEventListener('click',e=>{
   const h=a.getAttribute('href').slice(1);
   if(!h) return;
   e.preventDefault();
-  closeMobile();
+  closeAll();
   if(location.hash.slice(1)!==h) location.hash=h;
   else scrollTo({top:0,behavior:'smooth'});
 });
@@ -1746,7 +1746,10 @@ function fly(from){
 }
 function addToCart(id,size='M',from,qty=1,wrap='none',note=''){
   const f=cart.find(i=>i.id==id&&i.size===size&&(i.wrap||'none')===wrap);
-  if(f){f.qty+=qty;if(note)f.note=note}
+  if(f){
+    f.qty+=qty;
+    if(note&&f.note!==note) f.note=f.note?f.note+'; '+note:note;
+  }
   else cart.push({id:+id,size,wrap,note,qty});
   save(); fly(from);
   setTimeout(()=>{renderCart();const b=$('#badge');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')},reduce?0:700);
@@ -1995,6 +1998,12 @@ document.addEventListener('click',e=>{
 });
 
 // Checkout
+function gopLoiNhan(){
+  const coNhan=cart.filter(i=>i.note);
+  if(cart.length===1) return coNhan.length?coNhan[0].note:'';
+  return coNhan.map(i=>byId(i.id).name+': '+i.note).join('; ');
+}
+let loiNhanTuDien='';
 $('#checkoutBtn').onclick=()=>{
   if(!cart.length){toast('Giỏ hàng đang trống — hãy chọn một cuốn sách nhé');return}
   drawer.classList.remove('open');
@@ -2003,16 +2012,30 @@ $('#checkoutBtn').onclick=()=>{
     $('#op').value=currentUser.phone||'';
     $('#oa').value=currentUser.address||'';
   }
-  const firstNote=cart.find(i=>i.note)?.note||'';
-  if(firstNote&&!$('#om').value) $('#om').value=firstNote;
+  const om=$('#om');
+  if(!om.value||om.value===loiNhanTuDien){
+    loiNhanTuDien=gopLoiNhan();
+    om.value=loiNhanTuDien;
+  }
 
-  $('#coTotal').textContent=money(totals()+(totals()>=FREE?0:30000))+(totals()>=FREE?'':' (đã gồm phí giao 30.000₫)');
+  const sub=totals(), ship=sub>=FREE?0:30000;
+  $('#coSub').textContent=money(sub);
+  $('#coShip').textContent=ship?money(ship):'Miễn phí';
+  $('#coTotal').textContent=money(sub+ship);
   $('#coForm').classList.remove('hidden');$('#coDone').classList.add('hidden');
   $('#coModal').classList.add('open');
 };
 
-$('#coForm').addEventListener('submit',e=>{
+$('#coForm').addEventListener('submit',async e=>{
   e.preventDefault();
+  const form=e.target, btn=form.querySelector('button'), label=btn.querySelector('span');
+  if(btn.disabled) return;
+  if(!cart.length){toast('Giỏ hàng đang trống — hãy chọn một cuốn sách nhé');return}
+  const soDienThoai=$('#op').value.replace(/\D/g,'');
+  if(soDienThoai.length<9||soDienThoai.length>11){
+    toast('Số điện thoại chưa hợp lệ.','error','Đặt hàng thất bại');
+    return;
+  }
   const code='#SV'+Math.floor(100000+Math.random()*900000);
   const total=totals()+(totals()>=FREE?0:30000);
   const now=new Date();
@@ -2031,6 +2054,16 @@ $('#coForm').addEventListener('submit',e=>{
     total,
     items:cart.map(i=>({...i}))
   };
+  btn.disabled=true;
+  label.textContent='Đang gửi...';
+  const daGui=await guiEmailDonHang(newOrder);
+  btn.disabled=false;
+  label.textContent='Xác nhận đặt hàng';
+  if(!daGui){
+    toast('Chưa xác nhận được đơn hàng. Giỏ hàng vẫn còn, bạn thử lại nhé.','error','Gửi thất bại');
+    return;
+  }
+
   /* Chỉ lưu đơn vào lịch sử khi đã đăng nhập; khách vãng lai không bị gán tài khoản chung */
   const isMember=!!currentUser;
   if(isMember){
@@ -2041,11 +2074,11 @@ $('#coForm').addEventListener('submit',e=>{
   $('#coCode').textContent=code;
   $('#coMsgTail').textContent=isMember?'đã được lưu vào Lịch sử đơn hàng của bạn.':'đã được ghi nhận. Hãy đăng nhập hoặc đăng ký để lưu lịch sử đơn hàng cho lần sau.';
   $('#coViewOrders span').textContent=isMember?'Xem lịch sử đơn hàng':'Đăng nhập / Đăng ký';
-  guiEmailDonHang(newOrder);
   cart=[];save();renderCart();
   $('#coForm').classList.add('hidden');$('#coDone').classList.remove('hidden');
-  
-  e.target.reset();
+
+  form.reset();
+  if(!$('#coModal').classList.contains('open')) toast('Đơn hàng đã được gửi.','success');
 });
 function guiEmailDonHang(don){
   const items=don.items.map(i=>{
@@ -2060,7 +2093,7 @@ function guiEmailDonHang(don){
   });
   const tienHang=don.items.reduce((s,i)=>s+priceOf(byId(i.id),i.size,i.wrap||'none')*i.qty,0);
 
-  fetch(GAS_URL,{
+  return fetch(GAS_URL,{
     method:'POST',
     body:new URLSearchParams({
       type:'order',
@@ -2075,8 +2108,8 @@ function guiEmailDonHang(don){
     })
   })
   .then(res=>res.json())
-  .then(data=>{if(!data.success) throw new Error('Gửi lỗi')})
-  .catch(()=>toast('Chưa gửi được email đơn hàng.','error','Gửi thất bại'));
+  .then(data=>data.success===true)
+  .catch(()=>false);
 }
 
 $('#coViewOrders').onclick=()=>{closeAll();location.hash='account'};
