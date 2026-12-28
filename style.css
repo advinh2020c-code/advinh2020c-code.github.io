@@ -791,3 +791,32 @@ body:has(#mobileMenu.open) .header .logo{color:#f6f4ec}
 
 /* Tắt khung xanh khi chạm trên điện thoại */
 html{-webkit-tap-highlight-color:transparent}
+
+/* Hộp thông báo gọn hơn, nằm dưới thanh đầu trang */
+.toast.success,.toast.error{top:calc(var(--toast-top,7.6rem));width:min(340px,calc(100vw - 2rem));gap:.8rem;padding:.9rem 2.6rem 1rem 1.2rem;border-radius:14px}
+.toast.success::before,.toast.error::before{width:5px;box-shadow:none}
+.toast.success::after,.toast.error::after{display:none}
+.toast.success .t-ico,.toast.error .t-ico{width:38px;height:38px}
+.toast.success .t-ico::after,.toast.error .t-ico::after{display:none}
+.toast.success .t-ico svg,.toast.error .t-ico svg{width:22px;height:22px}
+.toast.success .t-title,.toast.error .t-title{font-size:.98rem}
+.toast.success .t-msg,.toast.error .t-msg{font-size:.8rem}
+.toast.success .t-x,.toast.error .t-x{top:.55rem;right:.6rem}
+@media(max-width:600px){.toast.success,.toast.error{right:1rem;--toast-top:6.9rem}}
+/* Header ẩn thì hộp thông báo lên sát mép trên */
+.toast.success,.toast.error{transition:top .35s,transform .6s var(--ease),opacity .4s,visibility 0s .6s}
+.toast.success.show,.toast.error.show{transition-delay:0s}
+body:has(#header.hide) .toast.success,body:has(#header.hide) .toast.error{top:1rem}
+.toast.success .t-bar,.toast.error .t-bar{left:5px;right:0}
+.toast.success::before,.toast.error::before{display:none}
+.toast.success .t-bar,.toast.error .t-bar{left:0}
+
+/* ===== Hộp thông báo kiểu mới ===== */
+.toast.success,.toast.error{width:min(370px,calc(100vw - 2rem));padding:1rem 2.6rem 1.1rem 1rem;gap:1rem;border:1px solid var(--gold);border-radius:18px;outline:1px solid var(--gold);outline-offset:-6px;background:var(--surface);box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.toast.success .t-title,.toast.error .t-title{font-size:1.05rem;color:var(--ink)}
+.toast.success .t-msg,.toast.error .t-msg{line-height:1.45}
+.toast.success .t-ico,.toast.error .t-ico{width:44px;height:44px;margin-left:.2rem}
+.toast.success .t-bar,.toast.error .t-bar{left:18px;right:18px;bottom:6px;height:2px;background:var(--gold)}
+/* Có bìa sách: ảnh thay cho vòng tròn, dấu ✓ nằm ở góc */
+.toast.success .t-ico.has-cover{width:54px;height:78px;border-radius:8px;background:var(--surface-2) center/cover no-repeat}
+.toast.success .t-ico.has-cover svg{position:absolute;right:-8px;bottom:-8px;width:24px;height:24px;padding:4px;border-radius:50%;background:#3f9e6c}

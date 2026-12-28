@@ -2104,7 +2104,20 @@ function toast(msg,type='info',title){
   clearTimeout(tt); tt=setTimeout(hideToast,3600);
 }
 $('#toast .t-x').addEventListener('click',hideToast);
-$('#newsForm').addEventListener('submit',e=>{e.preventDefault();toast('Cảm ơn bạn! Bạn đã đăng ký nhận bản tin.','success','Đăng ký thành công');e.target.reset();});
+$('#newsForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const form=e.target, btn=form.querySelector('button');
+  if(btn.disabled)return;
+  btn.disabled=true;
+  try{
+    const res=await fetch(GAS_URL,{method:'POST',body:new URLSearchParams({type:'newsletter',email:form.querySelector('input').value})});
+    if(!(await res.json()).success)throw new Error();
+    toast('Cảm ơn bạn! Bạn đã đăng ký nhận bản tin.','success','Đăng ký thành công');
+    form.reset();
+  }catch(err){
+    toast('Chưa đăng ký được, bạn thử lại sau nhé.','error');
+  }finally{btn.disabled=false;}
+});
 /* Gửi email thật qua Google Apps Script — dán URL ứng dụng web (kết thúc bằng /exec) vào dòng dưới */
 const GAS_URL='https://script.google.com/macros/s/AKfycbwBzFIauqAMfrQh6V4eZU9FD8dW1vCtVQ1Uqxjqf-kRpCN9UrW-lkxOLM9ZaUWdN1A/exec';
 $('#contactForm').addEventListener('submit',async e=>{
@@ -2228,3 +2241,12 @@ addEventListener('resize',()=>{updateNav();if(currentView==='shop')updatePills()
 
 // Máy cảm ứng không có chuột
 if(matchMedia('(hover:none)').matches)document.getElementById('pdZoomText').textContent='Chạm để phóng to';
+
+// Thông báo giỏ hàng: hiện bìa cuốn vừa thêm
+new MutationObserver(()=>{
+  const ico=document.querySelector('#toast .t-ico'), msg=document.querySelector('#toast .t-msg').textContent;
+  const p=PRODUCTS.find(x=>msg.includes('“'+x.name+'”'));
+  const img=p&&REAL_IMAGES['sach'+p.id];
+  ico.classList.toggle('has-cover',!!img);
+  ico.style.backgroundImage=img?`url("${img[0]}")`:'';
+}).observe(document.querySelector('#toast .t-msg'),{childList:true,characterData:true,subtree:true});
