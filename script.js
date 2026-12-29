@@ -1540,14 +1540,15 @@ $('#pdZoomToggle').addEventListener('click',()=>{
 /* =========================================================
    ROUTER + CHUYỂN CẢNH 5 DẢI LỤA MƯỢT MÀ
 ========================================================= */
-const VIEWS=['home','shop','story','contact','product','account'];
+const VIEWS=['home','shop','story','contact','product','account','policy'];
 const TITLES={
   home:'Sách Việt — Sách nổi tiếng Việt Nam',
   shop:'Tủ sách — Sách Việt',
   story:'Giới thiệu — Sách Việt',
   contact:'Liên hệ — Sách Việt',
   product:'Chi tiết sách — Sách Việt',
-  account:'Tài khoản — Sách Việt'
+  account:'Tài khoản — Sách Việt',
+  policy:'Chính sách đổi trả — Sách Việt'
 };
 const strips=$$('.strip'), tBrand=$('.t-brand'), overlay=$('.transition');
 const D=reduce?1:680;

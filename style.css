@@ -859,3 +859,23 @@ body:has(#header.hide) .toast.success,body:has(#header.hide) .toast.error{top:1r
 .bill-total::before,.bill-total::after{content:'';position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--surface);border:1px solid var(--border)}
 .bill-total::before{left:calc(-1.5rem - 11px);clip-path:inset(0 0 0 50%)}
 .bill-total::after{right:calc(-1.5rem - 11px);clip-path:inset(0 50% 0 0)}
+
+#view-policy .wrap{max-width:1000px;padding-bottom:6rem}
+.pl-row{display:grid;gap:1.4rem;margin-bottom:1.4rem}
+.pl-3{grid-template-columns:repeat(3,1fr)}
+.pl-2{grid-template-columns:repeat(2,1fr)}
+.pl-card{padding:2rem;border-radius:26px;background:var(--surface);border:1px solid var(--border)}
+.pl-card:hover{border-color:var(--gold)}
+.pl-card h3{font-size:1.4rem;margin-bottom:.6rem}
+.pl-card p{color:var(--muted)}
+.pl-card ul{padding-left:1.2rem}
+.pl-card li{margin-bottom:.5rem}
+.pl-center{text-align:center}
+.pl-card i{font-style:normal;font-size:2.4rem}
+.pl-card b{display:inline-block;width:3rem;height:3rem;line-height:3rem;border-radius:50%;background:var(--gold);color:#fff;margin-bottom:1rem}
+.pl-title{text-align:center;font-size:2.6rem;margin:4rem 0 2rem}
+.pl-help{margin-top:3rem}
+.pl-help .btn{margin-top:1.2rem}
+@media(max-width:700px){.pl-3,.pl-2{grid-template-columns:1fr}}
+@media(max-width:1280px){.nav a{padding:.58rem .7rem;letter-spacing:.06em;white-space:nowrap}}
+@media(min-width:1051px) and (max-width:1150px){.user-pill span{display:none}.user-pill{padding:0;width:46px;justify-content:center}}

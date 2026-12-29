@@ -1,5 +1,37 @@
 (function(){
 const EN={
+'Yên tâm mua sách':'Shop with confidence',
+'Chính sách':'Policy',
+'đổi trả':'on returns',
+'Nhận sách bị lỗi? Shop sẽ đổi cho bạn.':'Received a faulty book? We will exchange it.',
+'7 ngày':'7 days',
+'Thời gian báo lỗi sau khi nhận hàng':'To report a fault after delivery',
+'Miễn phí gửi đổi':'Free exchange shipping',
+'Khi lỗi do shop hoặc do vận chuyển':'When the fault is ours or happened in transit',
+'Hoàn tiền':'Refund',
+'Khi hết sách để đổi':'When no replacement is in stock',
+'Có mã đơn hàng.':'Your order code.',
+'Có ảnh hoặc video chỗ lỗi.':'A photo or video of the fault.',
+'Sách không bị viết vẽ hay làm hư thêm sau khi nhận.':'The book is not written in or further damaged after delivery.',
+'3 bước':'3 steps to',
+'đổi sách':'exchange',
+'Gửi thông tin':'Send details',
+'Gửi mã đơn và ảnh lỗi cho shop.':'Send us your order code and photos.',
+'Shop kiểm tra':'We check',
+'Shop xem lỗi và trả lời bạn.':'We look at the fault and reply.',
+'Nhận sách mới':'Get a new book',
+'Shop gửi cuốn khác hoặc hoàn tiền.':'We send another copy or refund you.',
+'Cần hỗ trợ?':'Need help?',
+'Liên hệ cho tôi':'Contact me',
+'Chính sách đổi trả':'Return policy',
+'Được đổi khi':'You can exchange when',
+'Sách in lỗi, thiếu trang, rách hoặc bung gáy.':'The book is misprinted, missing pages, torn or has a broken spine.',
+'Giao sai tên sách, sai loại bìa hoặc thiếu số lượng.':'We sent the wrong title, wrong binding or too few copies.',
+'Sách bị hư hỏng trong lúc vận chuyển.':'The book was damaged in transit.',
+'Điều kiện':'Conditions',
+'Đổi trả':'Returns',
+'Đổi sách lỗi trong vòng 7 ngày kể từ ngày nhận hàng.':'Faulty books can be exchanged within 7 days of delivery.',
+'Xem chính sách đổi trả':'Read the return policy',
 'Xóa':'Remove',
 'Đang gửi...':'Sending...',
 'Chưa xác nhận được đơn hàng. Giỏ hàng vẫn còn, bạn thử lại nhé.':'We could not confirm your order. Your cart is still here, please try again.',
@@ -131,7 +163,8 @@ const EN_TITLES={
   'Giới thiệu — Sách Việt':'About — Sách Việt',
   'Liên hệ — Sách Việt':'Contact — Sách Việt',
   'Chi tiết sách — Sách Việt':'Book details — Sách Việt',
-  'Tài khoản — Sách Việt':'Account — Sách Việt'
+  'Tài khoản — Sách Việt':'Account — Sách Việt',
+  'Chính sách đổi trả — Sách Việt':'Return policy — Sách Việt'
 };
 const titleState={};
 function applyTitle(){
